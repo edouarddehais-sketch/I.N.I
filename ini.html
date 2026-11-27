@@ -1,0 +1,2157 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INI - Information Nationale et Internationale</title>
+<meta name="description" content="L'actualité nationale et internationale des trois derniers jours.">
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --surface: #ffffff;
+    --surface-2: #eef0f3;
+    --text: #1a1d21;
+    --muted: #5b626b;
+    --border: #dfe2e7;
+    --accent: #1f3a5f;
+    --accent-soft: #e6ecf4;
+    --card-bg: #ffffff;
+    --shadow: 0 2px 12px rgba(20,30,50,0.06);
+    --shadow-hover: 0 8px 24px rgba(20,30,50,0.12);
+    --radius: 10px;
+    --maxw: 1240px;
+  }
+  [data-theme="dark"] {
+    --bg: #0f1216;
+    --surface: #171b21;
+    --surface-2: #1f242c;
+    --text: #e6e9ed;
+    --muted: #9aa3ad;
+    --border: #2a3038;
+    --accent: #7fa6d6;
+    --accent-soft: #1e2a3a;
+    --card-bg: #171b21;
+    --shadow: 0 2px 12px rgba(0,0,0,0.3);
+    --shadow-hover: 0 8px 24px rgba(0,0,0,0.5);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    transition: background .25s, color .25s;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(8px);
+  }
+  .header-inner {
+    max-width: var(--maxw); margin: 0 auto;
+    padding: 14px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .brand h1 {
+    margin: 0; font-size: 34px; letter-spacing: 2px; font-weight: 800;
+    color: var(--accent);
+  }
+  .brand .tagline {
+    margin: 0; font-size: 13px; color: var(--muted); letter-spacing: .4px;
+    text-transform: uppercase;
+  }
+  .theme-btn {
+    width: 40px; height: 40px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--surface-2);
+    color: var(--text); cursor: pointer; display: grid; place-items: center;
+    transition: background .2s, border-color .2s;
+  }
+  .theme-btn:hover { border-color: var(--accent); }
+  .theme-btn svg { width: 20px; height: 20px; }
+
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+
+  .important { padding: 28px 0 8px; }
+  .section-title {
+    font-size: 15px; text-transform: uppercase; letter-spacing: 1.2px;
+    color: var(--muted); margin: 0 0 14px; font-weight: 700;
+  }
+  .important-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+  }
+  .feat-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: var(--radius); overflow: hidden; cursor: pointer;
+    box-shadow: var(--shadow); transition: transform .2s, box-shadow .2s;
+    display: flex; flex-direction: column;
+  }
+  .feat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+  .feat-card .img { aspect-ratio: 16/9; background: var(--surface-2); overflow: hidden; }
+  .feat-card .img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .feat-card .body { padding: 12px 14px 14px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+  .feat-card .tag { font-size: 11px; text-transform: uppercase; letter-spacing: .8px; color: var(--accent); font-weight: 700; }
+  .feat-card h3 { margin: 0; font-size: 15px; line-height: 1.35; font-weight: 700; }
+  .feat-card .meta { font-size: 12px; color: var(--muted); margin-top: auto; }
+
+  .tabs-wrap {
+    position: sticky; top: 62px; z-index: 40;
+    background: var(--bg); padding: 18px 0 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .tabs {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  .tab {
+    border: 1px solid var(--border); background: var(--surface);
+    color: var(--text); cursor: pointer; border-radius: 8px;
+    font-weight: 600; transition: all .2s; padding: 10px 18px; font-size: 14px;
+  }
+  .tab-big { font-size: 16px; padding: 12px 26px; font-weight: 800; letter-spacing: .6px; }
+  .tab-small { font-size: 13px; padding: 8px 14px; color: var(--muted); }
+  .tab:hover { border-color: var(--accent); }
+  .tab.active {
+    background: var(--accent); color: #fff; border-color: var(--accent);
+  }
+  [data-theme="dark"] .tab.active { color: #0f1216; }
+
+  .region-bar {
+    display: flex; gap: 8px; flex-wrap: wrap; padding: 12px 0 4px;
+  }
+  .region-chip {
+    font-size: 12px; padding: 5px 11px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+    cursor: pointer; transition: all .2s;
+  }
+  .region-chip.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); font-weight: 600; }
+
+  .articles-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+    padding: 20px 0 60px;
+  }
+  .article-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: var(--radius); overflow: hidden; cursor: pointer;
+    box-shadow: var(--shadow); transition: transform .2s, box-shadow .2s;
+    display: flex; flex-direction: column;
+  }
+  .article-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+  .article-card .img { aspect-ratio: 16/10; background: var(--surface-2); overflow: hidden; position: relative; }
+  .article-card .img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .article-card .img .badge {
+    position: absolute; top: 10px; left: 10px;
+    background: rgba(0,0,0,0.55); color: #fff; font-size: 11px;
+    padding: 3px 8px; border-radius: 4px; text-transform: uppercase; letter-spacing: .6px;
+  }
+  .article-card .body { padding: 14px 16px 16px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+  .article-card h3 { margin: 0; font-size: 16px; line-height: 1.35; font-weight: 700; }
+  .article-card p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+  .article-card .meta { font-size: 12px; color: var(--muted); margin-top: auto; padding-top: 8px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .article-card .region { color: var(--accent); font-weight: 600; }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+    z-index: 100; display: grid; place-items: center; padding: 20px;
+    overflow-y: auto;
+  }
+  .modal {
+    background: var(--surface); color: var(--text);
+    max-width: 820px; width: 100%; border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    max-height: 90vh; overflow-y: auto;
+  }
+  .modal-head { position: sticky; top: 0; background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .modal-head h2 { margin: 0; font-size: 18px; line-height: 1.3; }
+  .close-btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); width: 34px; height: 34px; border-radius: 8px; cursor: pointer; font-size: 18px; line-height: 1; }
+  .modal-body { padding: 20px; }
+  .modal-body .lead-img { width: 100%; border-radius: 8px; margin-bottom: 16px; aspect-ratio: 16/9; object-fit: cover; }
+  .modal-body .meta { font-size: 13px; color: var(--muted); margin-bottom: 14px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .modal-body .meta strong { color: var(--accent); }
+  .modal-body p { margin: 0 0 14px; font-size: 15px; line-height: 1.65; }
+  .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 16px; }
+  .gallery img { width: 100%; border-radius: 8px; aspect-ratio: 4/3; object-fit: cover; }
+  .source-link { display: inline-block; margin-top: 16px; font-size: 13px; color: var(--accent); }
+
+  .empty { grid-column: 1/-1; text-align: center; padding: 60px 20px; color: var(--muted); }
+
+  footer {
+    border-top: 1px solid var(--border); padding: 24px 20px;
+    text-align: center; color: var(--muted); font-size: 13px;
+  }
+
+  @media (max-width: 960px) {
+    .important-grid { grid-template-columns: repeat(2, 1fr); }
+    .articles-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .brand h1 { font-size: 26px; }
+    .important-grid { grid-template-columns: 1fr; }
+    .articles-grid { grid-template-columns: 1fr; }
+    .tab-big { font-size: 14px; padding: 10px 18px; }
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <h1>INI</h1>
+      <p class="tagline">Information Nationale et Internationale</p>
+    </div>
+    <button class="theme-btn" id="themeToggle" aria-label="Changer le theme">
+      <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="important">
+  <div class="wrap">
+    <h2 class="section-title">Information importante</h2>
+    <div class="important-grid" id="importantGrid"></div>
+  </div>
+</section>
+
+<div class="tabs-wrap">
+  <div class="wrap">
+    <nav class="tabs" id="tabs">
+      <button class="tab tab-big" data-tab="france">France</button>
+      <button class="tab tab-big active" data-tab="international">International</button>
+      <button class="tab tab-small" data-tab="tout">Tout</button>
+      <button class="tab tab-small" data-tab="politique">Politique</button>
+      <button class="tab tab-small" data-tab="sport">Sport</button>
+    </nav>
+    <div class="region-bar hidden" id="regionBar"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="articles-grid" id="articlesGrid"></div>
+</main>
+
+<div id="modalRoot"></div>
+
+<footer>
+  INI - Information Nationale et Internationale. Actualite des trois derniers jours. Sources : Le Monde, France Info et autres publications.
+  <div style="margin-top:6px; font-weight:600;">Publié par Edouard Dehais76</div>
+</footer>
+
+<script>
+const IMG = {
+  a: "https://img.lemde.fr/2026/11/24/0/0/556/370/664/442/75/0/ebfee73_upload-1-l7d75xu6xjq1-defe1f4-upload-1-3qdaqbgtxofy-lafollejourneeoulemariagedefigaro-jeanlouisfernandez-jlf-6006.jpg",
+  b: "https://img.lemde.fr/2026/11/25/0/0/1599/1066/664/442/75/0/e58571f_upload-1-i3vys0elcsex-rp-oqtrg.jpeg",
+  c: "https://img.lemde.fr/2026/11/25/0/0/6265/4176/664/442/75/0/b41d995_upload-1-ekj03hj02shv-009-y6a0088.jpg",
+  d: "https://img.lemde.fr/2026/11/25/0/0/5314/3542/664/442/75/0/7c3ec3c_upload-1-wif6thr4krew-lyon-portraits-le-monde-25nov2026-alexandre-bagdassarian-12.jpg",
+  e: "https://img.lemde.fr/2026/11/25/496/0/3543/2362/664/442/75/0/9bd7c7c_upload-1-bjn0ns9fbfa6-lyon-portraits-le-monde-25nov2026-alexandre-bagdassarian-20.jpg",
+  f: "https://img.lemde.fr/2026/11/25/2209/0/3543/2362/664/442/75/0/d3611e8_upload-1-l6wjk7ny02k4-lyon-portraits-le-monde-25nov2026-alexandre-bagdassarian-22.jpg",
+  g: "https://img.lemde.fr/2026/11/19/152/0/2047/1364/664/442/75/0/d06e149_upload-1-7jks8ilpdope-012-millerand-5h9a8285.jpg",
+  h: "https://img.lemde.fr/2026/11/19/453/0/2047/1364/664/442/75/0/9bd94f4_upload-1-g1yke29y5nex-005-millerand-5h9a7754.jpg",
+  i: "https://img.lemde.fr/2026/11/19/621/0/2047/1364/664/442/75/0/51e4bf0_upload-1-xgtxd6t9n7li-011-millerand-5h9a7862.jpg",
+  j: "https://img.lemde.fr/2026/11/19/535/0/2047/1364/664/442/75/0/f34276c_upload-1-nyn51mgre0q1-006-millerand-5h9a7814.jpg",
+  k: "https://img.lemde.fr/2026/11/19/334/0/2047/1364/664/442/75/0/cbcb02d_upload-1-ww4brg4elaeq-010-millerand-5h9a7879.jpg",
+  l: "https://img.lemde.fr/2026/11/24/0/0/9504/6336/664/442/75/0/a0b8de9_upload-1-ep35fuvvaery-raa9239.jpg",
+  m: "https://img.lemde.fr/2026/11/24/0/0/9504/6336/664/442/75/0/d8b50f2_upload-1-co6qjmckkigf-raa8992.jpg",
+  n: "https://img.lemde.fr/2026/11/24/0/0/8665/5776/664/442/75/0/796d339_upload-1-qbeddicrla3q-raa9167.jpg",
+  o: "https://img.lemde.fr/2026/11/19/0/0/5958/3972/664/442/75/0/fba4d38_upload-1-rkul1aszgqxp-c66a7805.jpg",
+  p: "https://img.lemde.fr/2026/11/19/337/0/8097/5398/664/442/75/0/0af141e_upload-1-mgt9wbmqvadi-41-hr-campus-du-parc-it-s-vision-francesca-iovene.jpg",
+  q: "https://www.franceinfo.fr/pictures/hRNlxLvrEGA-sZcrCJxfAQbRpsM/80x80/2026/11/27/6b09a788726f5752603983.jpg",
+  r: "https://www.franceinfo.fr/pictures/o4qsgx7U04EcENWdy2r-nKr23SA/400x400/2026/11/27/6b09850fd0881734312289.jpg",
+  zelensky: "https://www.franceinfo.fr/pictures/7akU2BhZRDt6SkLr7t1BwTd2ZeI/0x0:5846x3288/1500x843/2026/11/27/6b098e22dc68e408322993.jpg",
+  trump: "https://www.franceinfo.fr/pictures/JjR6sqmM2Beh1H_Li1yPchmfq3Y/0x0:2900x1631/1500x843/2026/11/27/6b0910c6cd8b0423024993.jpg",
+  macronUkraine: "https://www.franceinfo.fr/pictures/LRNAuYABfewtPrpBk7nJqwFyRuU/0x392:6000x3767/1500x843/2026/11/26/6b08983462b9f113940698.jpg",
+  trappes: "https://www.franceinfo.fr/pictures/qQhwwKCUzU70G4W-brZ5cK8kQR8/0x717:8368x5424/1500x843/2026/11/27/6b09a788726f5752603983.jpg",
+  papillomavirus: "https://www.franceinfo.fr/pictures/ubhhh1_tf9MBOkj6-ERnveNEimU/0x491:4724x3149/1500x843/2026/11/27/6b09850fd0881734312289.jpg",
+  omSupporters: "https://www.franceinfo.fr/pictures/5_shRajQKuvI5ONvW5of3kGXQQI/0x428:8192x5036/1500x843/2026/11/27/6b099fca927d7336594208.jpg",
+  omViolences: "https://www.franceinfo.fr/pictures/B6SRvfZXK9LPbHWagf0c9cjvSuc/0x428:8192x5036/1500x843/2026/11/27/6b098f3cbe3dd077172279.jpg",
+  migrants: "https://www.franceinfo.fr/pictures/QF_japY-FDYs93z-7l1I2mXLIJY/0x174:3361x2065/1500x843/2026/11/27/6b09a209ad932943793257.jpg",
+  ter: "https://www.franceinfo.fr/pictures/WbGKWWlK1ACx6A-U7kWJZCUlJ9o/0x0:900x506/1500x843/2026/11/27/6b0972ecda465191721123.jpeg",
+  fournier: "https://www.franceinfo.fr/pictures/FYvtNUo_LfIDwgO7RG-SNq7vz10/0x0:3789x2131/1500x843/2026/11/27/6b098e555d731624869238.jpg",
+  vannier: "https://www.franceinfo.fr/pictures/gfzFZwtkfr3V14eL42adq9N9j7A/0x203:4256x2597/1500x843/2026/11/27/6b097cdb934da924438747.jpg",
+  unesco: "https://www.franceinfo.fr/pictures/XTJPtYq7TL5ZrPGrwDgpKxDbmuk/0x103:3872x2281/1500x843/2026/11/27/6b098bd5a37e2956148947.jpg",
+  google: "https://www.franceinfo.fr/pictures/-nB8gkkN32RDxijOuHa4o5oxphU/0x24:4405x2502/1500x843/2026/11/27/6b0981a9e0889042617980.jpg",
+  gabriel: "https://www.franceinfo.fr/pictures/eOy6q8gXduVLZ9UZVFOZJ45ybjk/0x0:2825x1589/1500x843/2026/11/27/6b098a42b8851497046579.jpg",
+  crimee: "https://www.franceinfo.fr/pictures/gdjmlaviZ2jWO5n7b9l0h5xNJyk/0x0:720x405/1500x843/2026/11/26/6b085b8a42bd6966880291.jpg",
+  lepenOutremer: "https://www.franceinfo.fr/pictures/M56a6Cl44xCWbm8_nXtoQAqbGc4/0x311:5976x3672/1500x843/2026/11/27/6b099631e6a6e552648597.jpg",
+  zemmour: "https://www.franceinfo.fr/pictures/6TLzq-TEMN7ufUhI1CTHj0xhI20/0x0:4059x2283/1500x843/2026/11/27/6b09931d436e0917312010.jpg",
+  bardella: "https://www.franceinfo.fr/pictures/PFARwreYSnk1TM-AnbpaWi0E-UY/0x0:4706x2647/1500x843/2026/11/27/6b0969e1d2817862799428.jpg",
+  riner: "https://www.franceinfo.fr/pictures/onESEaK2zvpZHN9O3bk_nKh4vgw/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/27/6b09821963b62795431378.jpg",
+  serbie: "https://www.franceinfo.fr/pictures/HJdNh-ijpQJqaNEsk2GxU5fg9BY/0x359:5000x3171/1500x843/2026/11/27/6b09900a0a4b5894763689.jpg",
+  inde: "https://www.franceinfo.fr/pictures/4Dep4s0bZK9CDSRG2yfqCLABris/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/27/6b09975bbaa2d305557409.jpg",
+  usaTempete: "https://www.franceinfo.fr/pictures/rDNkzWMFWxCQDtSakOktNc7C3fc/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/27/6b09a6bfc4647885091618.jpg",
+  usaCote: "https://www.franceinfo.fr/pictures/t3lFtv00GTE5Wy-cvWY6_y3z_hU/0x105:1384x884/1500x843/2026/11/27/6b098e6f16030424462860.png",
+  budgetUE: "https://www.franceinfo.fr/pictures/7DkshWfqrJBPMIZ_TF9VNFIJN2o/0x650:6240x4160/1500x843/2026/11/27/6b0939d2b2ac1136108669.jpg",
+  inflation: "https://www.franceinfo.fr/pictures/gz7-f8l2oGxEw-ykNliHEQdxbL8/0x0:3543x1992/1500x843/2026/11/27/6b097d903929a870683119.jpg",
+  rugby: "https://www.franceinfo.fr/pictures/ch1Vz0mmBr9Bmv6dYSAv87gpcuw/0x162:3123x1919/1500x843/2026/11/27/6b096ce6b5dea853966497.jpg",
+  biathlon: "https://www.franceinfo.fr/pictures/YsDrZ0pXLhc2ujzxamsVbCPlnDc/fit-in/1500x843/filters:upscale():fill(blur)/2026/10/16/6ad1a724a9c5b053976144.jpg",
+  parachutisme: "https://www.franceinfo.fr/pictures/mhsjzNy7wcbNIkFz-5tqMuglCIc/1651x0:3571x3414/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/27/6b09981ddd4ce090223735.jpg",
+  dostoievski: "https://www.franceinfo.fr/pictures/8VvZ0CHSE2nVq9W9l3TxiPf2T0g/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/26/6b085ba88f71c796662258.jpg",
+  mayotte: "https://www.franceinfo.fr/pictures/utpnyFJMzX28qoHWzQfSgBJJYNY/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/26/6b0875f99ce8b887378913.png",
+  ibiza: "https://www.franceinfo.fr/pictures/W1ogt3UEQbfxecZCAc2yJXOiAtU/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/26/6b089f5e94ce9232654647.jpg",
+  caire: "https://www.franceinfo.fr/pictures/utFA1c8kx_wsHIF_NA08y-COYKc/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/26/6b088e1d55a24246919797.jpg"
+
+};
+
+const ARTICLES = [
+  {
+    id: "récession-france",
+    title: "La France entre officiellement en récession après deux trimestres de recul du PIB",
+    tags: ["france"],
+    region: "Paris",
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/Dyc7KdfmgBeV6GiYsoLjCjqiJ1o/0x443:4252x2835/1500x843/2026/11/27/6b092c875501d891649957.jpg",
+    images: ["https://www.franceinfo.fr/pictures/DNAq6IRAVomxrKFgcougTALpc98/0x0:1920x1080/1500x843/2023/12/22/broadx8pegy-65856aee21b92828868682.jpg", "https://www.franceinfo.fr/pictures/rDNkzWMFWxCQDtSakOktNc7C3fc/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/27/6b09a6bfc4647885091618.jpg"],
+    source: "Le Monde",
+    summary: "L'économie française a enregistre un deuxieme trimestre consécutif de baisse de la production, ce qui place le pays en récession technique.",
+    content: [
+      "L'Insee a confirmé jeudi que le produit interieur brut a reculé sur deux trimestres consécutifs, remplissant la définition technique de la récession. Cette annonce intervient dans un contexte de consommation atone et d'investissement hésitant.",
+      "Le gouvernement a appele a la prudence tout en rappelant que l'emploi reste relativement stable. Les oppositions ont pour leur part dénoncé une gestion économique jugee defaillante et exigent un changement de cap budgetaire.",
+      "Les economistes interrogés estiment que la reprise dependra de la demande exterieure et des decisions de la Banque centrale europeenne dans les prochains mois."
+    ]
+  },
+  {
+    id: "lepen-bardella-confiance",
+    title: "Marine Le Pen renouvelle sa confiance a Jordan Bardella malgre les révélations",
+    tags: ["france","politique"],
+    region: "Paris",
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/PFARwreYSnk1TM-AnbpaWi0E-UY/0x0:4706x2647/1500x843/2026/11/27/6b0969e1d2817862799428.jpg",
+    images: ["https://www.franceinfo.fr/pictures/vapb-PzRCR1OJVxyJYQUwXzP5Uo/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/25/6b075523efdaa084497722.jpg", "https://www.franceinfo.fr/pictures/8wFEWzBAVEivWwCjsz94NThrTss/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/25/6b0701015a869087150162.png"],
+    source: "Le Monde",
+    summary: "La presidente du Rassemblement national a reaffirme son soutien au président du parti après la publication de nouveaux messages controverses.",
+    content: [
+      "Face aux nouvelles révélations concernant des écrits attribués a Jordan Bardella, Marine Le Pen a déclaré qu'elle maintenait toute sa confiance en son dauphin. Elle a qualifie les accusations de tentative de destabilisation politique.",
+      "Jordan Bardella a pour sa part contesté formellement être l'auteur des propos incrimines, refusant de fournir des elements supplementaires. L'opposition a demande des explications claires et une enquête interne.",
+      "Cette affaire intervient a quelques mois des grands rendez-vous électoraux et alimente le debat sur la gestion de l'information au sein du parti."
+    ]
+  },
+  {
+    id: "bardella-écrits",
+    title: "Nouvelles révélations sur des écrits antisemites attribués a Jordan Bardella",
+    tags: ["france","politique"],
+    region: "Paris",
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/p-V3DcZqwUY5jsuZcB028kCZ4e8/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/26/6b080a027d9ed750994909.jpg",
+    images: ["https://www.franceinfo.fr/pictures/g10TNJw8VZ6gOB4WAofCNXKi_is/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/25/6b0721894f733805912636.png", "https://www.franceinfo.fr/pictures/Ko2W2cPNn_SUf7CluddZnjskQv8/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/24/6b05ab74d5e15553748049.jpg"],
+    source: "Le Monde / Mediapart",
+    summary: "Une enquête journalistique présenté des messages attribués au président du Rassemblement national contenant des propos antisemites.",
+    content: [
+      "Selon l'enquête, des messages echanges sur un reseau social et attribués a Jordan Bardella contiendraient des propos a caractere antisemite. Le parti dénoncé une manipulation et une recuperation politique.",
+      "Les journalistes auteur de l'enquête affirment disposer de plusieurs elements corroborant l'authenticite des messages. Le président du RN reitere sa défense et contesté formellement les faits.",
+      "Le debat public s'est empare de l'affaire, soulevant des questions sur la responsabilite des dirigeants politiques et la vérification des sources."
+    ]
+  },
+  {
+    id: "lepen-journalistes",
+    title: "Marine Le Pen veut encadrer le travail des journalistes en cas de victoire",
+    tags: ["france","politique"],
+    region: "Paris",
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/7ubFPH5T7LL6aueyNH-PFN3v3H8/0x76:1024x652/1500x843/2026/11/24/6b055ef62d6d0053039194.jpg",
+    images: ["https://www.franceinfo.fr/pictures/n7ePNfO8cgJdQctRgZj0j1S5AuQ/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/24/6b05ccaf28888276316383.png", "https://www.franceinfo.fr/pictures/JBa-liK6Hkrq1EqXR-B6Ik95O_c/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/24/6b05d4a214089787342662.png"],
+    source: "Le Monde",
+    summary: "La candidate a la présidentielle proposé de renforcer le secret de l'instruction et de limiter la diffusion d'informations judiciaires par les médias.",
+    content: [
+      "Lors d'un point presse, Marine Le Pen a déclaré que les médias ne pourraient plus diffuser certaines informations judiciaires sans consequence. Elle souhaité contraindre les journalistes a respecter le secret de l'instruction.",
+      "Cette proposition intervient dans un contexte de tensions entre le pouvoir judiciaire et la classe politique. Les organisations de journalistes ont reagi en denoncant une atteinte a la liberté d'informer.",
+      "Les juristes rappellent que l'équilibre entre le droit a l'information et le respect de la procédure judiciaire est deja encadre par la loi."
+    ]
+  },
+  {
+    id: "retailleau-enseignement",
+    title: "Bruno Retailleau présenté son programme pour l'enseignement supérieur",
+    tags: ["france","politique"],
+    region: "Paris",
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/M56a6Cl44xCWbm8_nXtoQAqbGc4/0x311:5976x3672/1500x843/2026/11/27/6b099631e6a6e552648597.jpg",
+    images: ["https://www.franceinfo.fr/pictures/UcdDMqrLomj_aJe_2l3YKLJwD1M/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/24/6b05b6700e0f5722432841.png", "https://www.franceinfo.fr/pictures/Z9UUw3GMStQ52nQ4Yc7K71b9_gs/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/24/6b05aac04e739238707702.jpg"],
+    source: "Le Monde / France Info",
+    summary: "Le candidat de la droite proposé la suppression de Parcoursup et davantage de selection en première annee a l'université.",
+    content: [
+      "Bruno Retailleau a detaille jeudi son projet pour l'enseignement supérieur, incluant la suppression de la plateforme Parcoursup et une selection renforcée des etudiants des la première annee.",
+      "Il proposé egalement de développer l'autonomie des universites et de mieux orienter les filieres selon les besoins du marche du travail. Les syndicats etudiants ont critique ces orientations.",
+      "Cette annonce s'inscrit dans la course à la présidentielle de 2027 et vise à se démarquer sur les questions de mérite et d'excellence académique."
+    ]
+  },
+  {
+    id: "ter-normandie",
+    title: "Deraillement d'un TER en Normandie : un homme mis en examen",
+    tags: ["france"],
+    region: "Normandie",
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/WbGKWWlK1ACx6A-U7kWJZCUlJ9o/0x0:900x506/1500x843/2026/11/27/6b0972ecda465191721123.jpeg",
+    images: ["https://www.franceinfo.fr/pictures/UpbKsS41qawAum3c1Hb1FKSnQOk/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/24/6b057c2001b1b469489357.png", "https://www.franceinfo.fr/pictures/jHuKqzNq24kPDcYJRxZ8M2b8Kjg/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/23/6b04a6de897fd851186135.jpg"],
+    source: "Le Monde / France Info",
+    summary: "Un homme presentant une deficience intellectuelle prononcee a ete mis en examen après le déraillement d'un TER en septembre.",
+    content: [
+      "Le parquet a annoncé la mise en examen d'un homme de 22 ans dans le cadre du déraillement d'un TER survenu en septembre en Seine-Maritime. Il est poursuivi pour tentative de vol et blessures involontaires.",
+      "L'enquête a ecarter d'autres hypotheses, dont celle d'un acte terroriste. Le mis en cause présenté une deficience intellectuelle prononcee selon les experts.",
+      "Plusieurs passagers avaient ete blessés lors de l'incident. La SNCF a remis en service la ligne après les reparations necessaires."
+    ]
+  },
+  {
+    id: "thales-lumibird",
+    title: "Thales confirmé son statut d'ogre de la défense en rachetant Lumibird",
+    tags: ["france"],
+    region: "Paris",
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/HJdNh-ijpQJqaNEsk2GxU5fg9BY/0x359:5000x3171/1500x843/2026/11/27/6b09900a0a4b5894763689.jpg",
+    images: ["https://www.franceinfo.fr/pictures/6l8Fw2UoyUEM2ognYthzDb5AGzw/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/23/6b04a46d608ba136581776.jpg", "https://www.franceinfo.fr/pictures/QNS6sXptlX-H043ovKZsSgaLT_U/0x0:606x1078/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/23/6b03f89e75870010099377.png"],
+    source: "Le Monde",
+    summary: "Le groupe français acquiert une participation majoritaire dans Lumibird, renforcant son positionnement dans les technologies optiques de défense.",
+    content: [
+      "Thales a annoncé l'acquisition d'une participation majoritaire dans Lumibird, specialise dans les composants optiques et laser. Cette operation consolide la position du groupe dans les technologies de défense.",
+      "Le rachat s'inscrit dans une stratégie de croissance externe et de souverainete industrielle. Les autorites de la concurrence devront donner leur feu vert.",
+      "Les analystes saluent une operation coherente avec la montee en puissance des depenses militaires en Europe."
+    ]
+  },
+  {
+    id: "tour-montparnasse",
+    title: "Tour Montparnasse : un nouveau projet de rénovation plus sobre adopté",
+    tags: ["france"],
+    region: "Paris",
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/4gYrJKZu1-P6cxWg3KmLyVsK05Q/0x0:1920x1080/1500x843/2026/10/19/6ad5ddf9eaece318147068.jpg",
+    images: ["https://www.franceinfo.fr/pictures/9TK7tFrZ6bXj3eZBvKuha3FQ3-0/323x0:1876x2761/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/23/6b03e6f16771a026133460.jpg", "https://www.franceinfo.fr/pictures/rxOCQiv5WEE1ecRg7vfW-oKvBIo/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/20/6b005bcb846d6130098856.jpg"],
+    source: "Le Monde",
+    summary: "Une feuille de route a ete votee pour un projet de rénovation moins ambitieux, laissant de nombreuses incertitudes.",
+    content: [
+      "Le conseil a vote une feuille de route pour un nouveau projet de rénovation de la tour Montparnasse, plus sobre que le precedent. Les ambitions initiales ont ete revues a la baisse.",
+      "Le cout et le calendrier restent incertains. Plusieurs parties prenantes demandent des garanties sur la faisabilite technique et financiere.",
+      "Ce dossier emblematique du paysage parisien continue de diviser les elus et les habitants du quartier."
+    ]
+  },
+  {
+    id: "vannier-décès",
+    title: "Jean-Claude Vannier, arrangeur indissociable de Serge Gainsbourg, est decede",
+    tags: ["france"],
+    region: "Paris",
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/gfzFZwtkfr3V14eL42adq9N9j7A/0x203:4256x2597/1500x843/2026/11/27/6b097cdb934da924438747.jpg",
+    images: ["https://www.franceinfo.fr/pictures/P3zfLJzMAugLPco3rmCyWsYIUzI/0x9:1277x728/1500x843/2026/11/18/6afe118299c1f762938845.jpg", "https://www.franceinfo.fr/pictures/DM_z9BfN39Rfrttun-EaXCxGK4Y/0x1:6000x3376/1500x843/2026/11/27/6b096f8aa4017036942921.jpg"],
+    source: "Le Monde / France Info",
+    summary: "Le compositeur et arrangeur, pere de l'album concept Histoire de Melody Nelson, s'est eteint a l'age de 83 ans.",
+    content: [
+      "Jean-Claude Vannier est mort a l'age de 83 ans. Arrangeur et compositeur, il a marque l'histoire de la chanson française par sa collaboration etroite avec Serge Gainsbourg.",
+      "Il est notamment le pere de l'album concept Histoire de Melody Nelson, considéré comme une oeuvre majeure. Sa carrière a aussi embrasse le cinema et la musique orchestrale.",
+      "De nombreux artistes ont rendu hommage a un musicien dont l'influence reste considerable."
+    ]
+  },
+  {
+    id: "zemmour-temoin",
+    title: "Eric Zemmour place sous le statut de temoin assiste dans l'affaire des prêts a Reconquete",
+    tags: ["france","politique"],
+    region: "Paris",
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/6TLzq-TEMN7ufUhI1CTHj0xhI20/0x0:4059x2283/1500x843/2026/11/27/6b09931d436e0917312010.jpg",
+    images: ["https://www.franceinfo.fr/pictures/rvkZIRtT24ekH_2pffQDhEGLwTs/0x410:4800x3110/1500x843/2026/11/26/6b088f9826cfd088407478.jpg", "https://www.franceinfo.fr/pictures/7q2QHqcSRxDiUSabnNz7P5R31AA/0x618:5945x3963/1500x843/2026/11/27/6b0957750b826333372617.jpg"],
+    source: "France Info",
+    summary: "Le président du parti Reconquete a ete place sous le statut de temoin assiste dans une enquête sur des prêts accordes au mouvement.",
+    content: [
+      "Eric Zemmour a ete place sous le statut de temoin assiste dans le cadre d'une enquête portant sur des prêts accordes a son parti. Ce statut intermediaire ne vaut pas mise en examen.",
+      "Le leader politique a contesté toute irregularite et affirme que les fonds ont ete geres conformement aux regles. L'enquête se poursuit pour clarifier les flux financiers.",
+      "Cette affaire ajoute a la liste des dossiers judiciaires touchant les formations politiques a l'approche de la présidentielle."
+    ]
+  },
+  {
+    id: "trappes-hommage",
+    title: "Hommage national aux victimes de l'attentat raciste de Trappes le 4 décembre",
+    tags: ["france"],
+    region: "Ile-de-France",
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/qQhwwKCUzU70G4W-brZ5cK8kQR8/0x717:8368x5424/1500x843/2026/11/27/6b09a788726f5752603983.jpg",
+    images: ["https://www.franceinfo.fr/pictures/zHjP635u_XJE8Li-M8FIPRscsDE/0x0:4032x2268/1500x843/2026/11/27/6b094d9225369105465592.jpg", "https://www.franceinfo.fr/pictures/HT8_CZD9BGYLZb3kuhRVYtG2VXw/0x24:972x570/1500x843/2026/11/27/6b093e4d9384c042252461.png"],
+    source: "France Info",
+    summary: "L'hommage national aux victimes de l'attentat raciste de Trappes et de La Verriere se tiendra le 4 décembre aux Invalides.",
+    content: [
+      "L'hommage national aux victimes de l'attentat raciste survenu a Trappes et a La Verriere aura lieu le 4 décembre dans la cour d'honneur des Invalides, a Paris.",
+      "L'attentat avait fait un mort et plusieurs blessés. Le président de la Republique s'est rendu au chevet d'une jeune victime hospitalisee.",
+      "Cette ceremonie vise a honorer la mémoire des victimes et a reaffirmer l'unite nationale face a la haine raciste."
+    ]
+  },
+  {
+    id: "mayotte-ados",
+    title: "Trois adolescents tués a Mayotte en six jours lors de rixes",
+    tags: ["france"],
+    region: "Outre-mer",
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/utpnyFJMzX28qoHWzQfSgBJJYNY/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/26/6b0875f99ce8b887378913.png",
+    images: ["https://www.franceinfo.fr/pictures/fu-dh0eeST4LsBMaOj67UvOxTlo/0x139:3654x2192/1500x843/2022/02/08/phpmdQtYp.jpg", "https://www.franceinfo.fr/pictures/CZUpTBDQwM_EzxVU9sbskRrH8E8/0x0:5684x3197/1500x843/2026/11/26/6b08426f8cc29283550816.jpg"],
+    source: "France Info",
+    summary: "Une serie de violences a Mayotte a coûté la vie a trois adolescents en moins d'une semaine, suscitant l'emotion.",
+    content: [
+      "Trois adolescents sont morts a Mayotte en l'espace de six jours lors de rixes entre jeunes. Ces tragedie ont choque l'ile et relance le debat sur la sécurité et la prevention.",
+      "Les autorites locales ont appele au calme et renforcé la presence des forces de l'ordre. Des dispositifs d'accompagnement des jeunes sont évoqués.",
+      "Les familles et la société civile demandent des actions concretes pour enrayer la violence et offrir des perspectives aux jeunes."
+    ]
+  },
+  {
+    id: "vaccin-papillomavirus",
+    title: "Vaccin contre le papillomavirus : la couverture vaccinale reste sous l'objectif",
+    tags: ["france"],
+    region: "Paris",
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/NV7C8Fmx6HbLyCMdzU42i5CiM4A/88x0:1589x844/1500x843/2026/11/21/6b014e495542f138566827.jpg",
+    images: ["https://www.franceinfo.fr/pictures/kEbghvAfD1K-2w68GbgGrcwZahE/0x0:5088x2862/1500x843/2026/11/27/6b09246c47269284242183.jpg", "https://www.franceinfo.fr/pictures/h_a1asvg255GmXpOixL7bwHQ0ms/0x208:4000x2458/1500x843/2026/11/27/6b091bf38e837841630421.jpg"],
+    source: "France Info",
+    summary: "Sante publique France note que la couverture vaccinale des adolescents reste loin de l'objectif de 80 pour cent a l'horizon 2030.",
+    content: [
+      "Dans la génération nee en 2013, 53 pour cent des filles et 45 pour cent des garcons ont recu au moins une dose du vaccin contre le papillomavirus, principale cause du cancer du col de l'uterus.",
+      "L'objectif fixe est de 80 pour cent a l'horizon 2030. L'agence deplore ce retard et appelle a intensifier la campagne de sensibilisation.",
+      "Les professionnels de sante rappellent l'importance de la vaccination pour prevenir les cancers lies a ce virus."
+    ]
+  },
+  {
+    id: "migrants-canaries",
+    title: "Au moins huit migrants retrouves morts au large des Canaries",
+    tags: ["international"],
+    region: null,
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/QF_japY-FDYs93z-7l1I2mXLIJY/0x174:3361x2065/1500x843/2026/11/27/6b09a209ad932943793257.jpg",
+    images: ["https://www.franceinfo.fr/pictures/E7mEGvguiq1AHGmmMJjRWg5ifYI/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/22/6b02cd7b632d1853397416.jpg", "https://www.franceinfo.fr/pictures/mtDEXr1w60VUiEsR-ze_Ugn99IE/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/20/6b008346597ed852875458.png"],
+    source: "Le Monde / France Info",
+    summary: "Au moins huit migrants ont ete retrouves morts et plus de quatre-vingts autres secourus au large des iles Canaries.",
+    content: [
+      "Les secours espagnols ont retrouve au moins huit migrants morts et secouru plus de quatre-vingts autres au large des iles Canaries. Les embarcations etaient parties des cotes africaines.",
+      "Ce drame s'ajoute a la longue liste des naufrages en Mediterranee et dans l'Atlantique. Les associations denoncent le manque de voies legales de migration.",
+      "Les autorites espagnoles ont ouvert une enquête et renforcé les patrouilles maritimes dans la zone."
+    ]
+  },
+  {
+    id: "palantir-pologne",
+    title: "L'armee polonaise choisit l'IA de Palantir pour l'aide a la decision",
+    tags: ["international"],
+    region: null,
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/AUiwEL-G-eQz3q1ert_o-lfiDR4/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/14/6af83b6e45536903529687.jpg",
+    images: ["https://www.franceinfo.fr/pictures/sbMXdqDQbzVzejvbdRn-1vPLqnI/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/20/6b0027b53349f180468100.jpg", "https://www.franceinfo.fr/pictures/cnIQoplswWV2KjK1P_Vb7DUh8f0/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/18/6afe06b42366e174329981.jpg"],
+    source: "Le Monde",
+    summary: "La Pologne a annoncé l'adoption de la technologie de l'entreprise americaine Palantir pour ses systèmes d'aide a la decision militaire.",
+    content: [
+      "L'armee polonaise a confirmé qu'elle utilisera la plateforme d'intelligence artificielle de Palantir pour l'aide a la decision. Ce choix vise a moderniser les capacites de commandement.",
+      "Cette decision s'inscrit dans le renforcement de la défense polonaise face aux tensions regionales. Elle souleve des questions sur la dependance aux technologies americaines.",
+      "Les experts en cybersécurité soulignent l'importance de la protection des donnees militaires dans ce type de partenariat."
+    ]
+  },
+  {
+    id: "ukraine-guerre",
+    title: "Guerre en Ukraine : nouvelles frappes russes et debat sur l'avenir du conflit",
+    tags: ["international"],
+    region: null,
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/m6dQO-3_X-0CRgTMcYOri6YLJ-w/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/03/6ae9e0bf74227731743632.png",
+    images: ["https://www.franceinfo.fr/pictures/HQ5zmwA3DoSrfqZ5cKolr0vDtB8/0x1:606x1078/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/17/6afc6d02e9ec9775829677.png", "https://www.franceinfo.fr/pictures/qajGY8zRzBDGxNqYGLfA1RjIYSo/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/17/6afcb3d4096ab604291218.jpg"],
+    source: "Le Monde / France Info",
+    summary: "Les attaques russes ont fait plusieurs morts et blessés en vingt-quatre heures pendant que les dirigeants debattent de la suite du conflit.",
+    content: [
+      "Des frappes russes ont fait au moins cinq morts et quatorze blessés en vingt-quatre heures en Ukraine. Les infrastructures énergétiques restent des cibles privilegiees.",
+      "Le président ukrainien a compare la relation entre le président americain et son homologue russe a une amitie avec Hitler pendant la Seconde Guerre mondiale, provoquant une polémique.",
+      "Les dirigeants européens reiterent leur soutien a Kiev et evoquent les risques pour la sécurité du continent si l'Ukraine etait abandonnee."
+    ]
+  },
+  {
+    id: "espagne-élections",
+    title: "Elections en Espagne : une économie dynamique mais sous pression",
+    tags: ["international"],
+    region: null,
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/fdVTx848HDGJ1ev3mvAAtbtnE2U/0x0:5112x2875/1500x843/2026/11/24/6b05b062eff88017571173.jpg",
+    images: ["https://www.franceinfo.fr/pictures/BlkxoixIIQcPjLDb6936pEsstbk/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/16/6afb0c8ecb7b8479759048.png", "https://www.franceinfo.fr/pictures/4FZ43CfJ1BfRUhXomiv5BZEE0A4/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/16/6afaf32ebc824782878502.png"],
+    source: "Le Monde",
+    summary: "Dopee par l'immigration, le tourisme et les fonds européens, la croissance espagnole surclasse celle de ses voisins malgre un chômage eleve.",
+    content: [
+      "L'économie espagnole affiche une croissance superieure a celle de ses voisins, portee par l'immigration, le tourisme et les fonds européens. Le chômage reste toutefois eleve.",
+      "Les partis regionalistes et independantistes de gauche esperent progresser lors des élections legislatives du 29 novembre.",
+      "Les analystes s'interrogent sur la durabilite de ce modele et sur les tensions territoriales qui traversent le pays."
+    ]
+  },
+  {
+    id: "caire-incendie",
+    title: "Gigantesque incendie sur une autoroute au Caire : au moins 31 morts",
+    tags: ["international"],
+    region: null,
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/uLFv_ZrrQBf5puYJx4V2DXjwFdU/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/26/6b08163ee9f39268273756.png",
+    images: ["https://www.franceinfo.fr/pictures/4aXqV4Qxg7b0xdu1EE9r4JO9yd8/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/13/6af734c8d09f2589004201.jpg", "https://www.franceinfo.fr/pictures/iSIHBExte2qap623GLTvPDonrpw/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/09/6af1fcca96ecc482306543.jpg"],
+    source: "France Info",
+    summary: "Un incendie massif sur une autoroute du Caire a fait au moins 31 morts, selon les médias egyptiens.",
+    content: [
+      "Un gigantesque incendie s'est déclaré sur une autoroute au Caire, faisant au moins 31 morts selon les bilans preliminaires. Les secours ont ete mobilisés en urgence.",
+      "Les causes de l'incendie restent a determiner. Les autorites ont ouvert une enquête pour etablir les circonstances exactes.",
+      "Ce drame a suscité une vive emotion et des questions sur la sécurité des infrastructures routieres."
+    ]
+  },
+  {
+    id: "ibiza-pétrolier",
+    title: "Un pétrolier transportant 7 000 tonnes de diesel fait naufrage au large d'Ibiza",
+    tags: ["international"],
+    region: null,
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/W1ogt3UEQbfxecZCAc2yJXOiAtU/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/26/6b089f5e94ce9232654647.jpg",
+    images: ["https://www.franceinfo.fr/pictures/AQZxrGawD22P8aTfOOYX7rd636c/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/06/6aee08f97a0d6628644236.png", "https://www.franceinfo.fr/pictures/6t-zLHf5wYYrIhbK-1TZEOt1dJA/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/03/6ae9f2492f08c637688894.png"],
+    source: "France Info",
+    summary: "Un navire transportant 7 000 tonnes de diesel a fait naufrage au large d'Ibiza, soulevant des inquietudes environnementales.",
+    content: [
+      "Un pétrolier transportant 7 000 tonnes de diesel a fait naufrage au large d'Ibiza. Les autorites maritimes ont ete mobilisées pour limiter les risques de pollution.",
+      "Les equipes de secours ont intervnu pour recuperer l'equipage et evaluer l'ampleur de la fuite eventuelle de carburant.",
+      "Les organisations environnementales s'inquietent des consequences sur l'écosystème marin de la region."
+    ]
+  },
+  {
+    id: "russie-dostoievski",
+    title: "La Russie ressuscite Dostoievski en IA pour sa propagande",
+    tags: ["international"],
+    region: null,
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/8VvZ0CHSE2nVq9W9l3TxiPf2T0g/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/26/6b085ba88f71c796662258.jpg",
+    images: ["https://www.franceinfo.fr/pictures/fP6RYj9AtcWhzIJ1A3xOI5BeP70/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/03/6ae9ff5d7da29604985379.png", "https://www.franceinfo.fr/pictures/rJQjSQNyhGsOW3YUEYt6OI-T6Yc/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/01/6ae76b8160b92847524930.png"],
+    source: "France Info",
+    summary: "Moscou utilise une version numerique de Dostoievski generée par intelligence artificielle a des fins de propagande.",
+    content: [
+      "La Russie a ressuscite l'ecrivain Fiodor Dostoievski sous forme d'avatar généré par intelligence artificielle pour porter des messages de propagande.",
+      "Cette initiative illustre l'usage de l'IA par certains Etats pour influencer l'opinion publique et reecrire des recits historiques.",
+      "Les experts en desinformation alertent sur les risques de manipulation et d'instrumentalisation de la culture."
+    ]
+  },
+  {
+    id: "google-datacenter",
+    title: "Google contraint de suspendre un chantier de data center en Belgique",
+    tags: ["international"],
+    region: null,
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/-nB8gkkN32RDxijOuHa4o5oxphU/0x24:4405x2502/1500x843/2026/11/27/6b0981a9e0889042617980.jpg",
+    images: ["https://www.franceinfo.fr/pictures/78UkLFbNJdftpG1XxmyQzEy3A2I/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/10/31/6ae5e6bcd842f577358399.png", "https://www.franceinfo.fr/pictures/3JLL80c7jJLq5DwFLaMive4LXZk/0x194:1920x1274/1500x843/2026/11/16/6afa9f046fea1146091106.png"],
+    source: "France Info",
+    summary: "Le geant americain doit interrompre un important projet de data center faute de permis d'urbanisme.",
+    content: [
+      "Google a ete contraint de suspendre un important chantier de data center en Belgique faute de permis. Le projet est bloque par des procedures administratives.",
+      "Cette suspension illustre les tensions entre le développement des infrastructures numeriques et les réglementations environnementales et urbanistiques.",
+      "Les autorites locales et l'entreprise tentent de trouver un compromis pour relancer le projet."
+    ]
+  },
+  {
+    id: "zelensky-trump",
+    title: "Zelensky compare la relation Trump-Poutine a une amitie avec Hitler",
+    tags: ["international"],
+    region: null,
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/7akU2BhZRDt6SkLr7t1BwTd2ZeI/0x0:5846x3288/1500x843/2026/11/27/6b098e22dc68e408322993.jpg",
+    images: ["https://www.franceinfo.fr/pictures/T560hzYzwIMUYBnQ5Wrsoo90F5o/0x150:1600x1050/1500x843/2026/11/09/6af22c0dbfe8f915408614.jpg", "https://www.franceinfo.fr/pictures/wHG9ZWJcTurwDrcvi8l0cqOcLRk/0x461:4000x2711/1500x843/2026/11/26/6b0874eacb177534563019.jpg"],
+    source: "France Info / Le Monde",
+    summary: "Le président ukrainien a provoqué la polémique en comparant la relation entre Donald Trump et Vladimir Poutine a une amitie avec Hitler.",
+    content: [
+      "Volodymyr Zelensky a compare la relation de Donald Trump avec Vladimir Poutine a une amitie avec Hitler pendant la Seconde Guerre mondiale. Cette declaration a provoqué une vive polémique.",
+      "Le président americain a pour sa part exprime le souhait que le président russe mette fin a toute agression militaire en Europe.",
+      "Emmanuel Macron a reaffirme que l'abandon de l'Ukraine mettrait en peril la sécurité europeenne a court et moyen terme."
+    ]
+  },
+  {
+    id: "om-levski",
+    title: "Violences lors d'OM - Levski Sofia : le club phocéen menace de sanctions",
+    tags: ["france","sport"],
+    region: "Marseille",
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/B6SRvfZXK9LPbHWagf0c9cjvSuc/0x428:8192x5036/1500x843/2026/11/27/6b098f3cbe3dd077172279.jpg",
+    images: ["https://www.franceinfo.fr/pictures/D9BchdY1feB-0rpfQukibTi9xiY/0x0:7158x4026/1500x843/2026/11/26/6b084e06904de384102550.jpg", "https://www.franceinfo.fr/pictures/UGSCmi9xJ4vtnyd9IzYQtsxlw7g/0x425:4300x2844/1500x843/2026/11/26/6b083b2f4434d755530666.jpg"],
+    source: "Le Monde / France Info",
+    summary: "Des violences au Velodrome lors du match contre le Levski Sofia ont conduit le parquet a ouvrir deux enquêtes et menacent l'OM de sanctions.",
+    content: [
+      "Des scènes de chaos entre supporters ont éclate au Velodrome lors du match OM - Levski Sofia. Le parquet a ouvert deux enquêtes sur ces violences.",
+      "Le club phocéen est menace de lourdes sanctions par l'UEFA. Des supporters marseillais ont témoigne de provocations et de cris racistes.",
+      "La sécurité des stades et la gestion des supporters restent au coeur des debats dans le football européen."
+    ]
+  },
+  {
+    id: "rugby-france",
+    title: "XV de France : Thomas Ramos de retour pour la finale face a l'Afrique du Sud",
+    tags: ["france","sport"],
+    region: "Paris",
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/ch1Vz0mmBr9Bmv6dYSAv87gpcuw/0x162:3123x1919/1500x843/2026/11/27/6b096ce6b5dea853966497.jpg",
+    images: ["https://www.franceinfo.fr/pictures/OvQewMtCcjp5rNWm-BipeySjsJQ/0x189:7388x4344/1500x843/2026/11/26/6b08232751529187674658.jpg", "https://www.franceinfo.fr/pictures/c0xqJdpMVMHB0AFbylrP2RWGS8Q/0x192:3690x2267/1500x843/2026/11/26/6b0812a9e271f205365744.jpg"],
+    source: "France Info",
+    summary: "L'arrière indiscutable et meilleur réalisateur de l'histoire du XV de France fait son retour pour la finale du championnat des nations.",
+    content: [
+      "Thomas Ramos, meilleur réalisateur de l'histoire du XV de France, fait son retour de blessure pour la finale du championnat des nations contre l'Afrique du Sud a Twickenham.",
+      "Cette rencontre couronnera le premier vainqueur de cette nouvelle competition. Le staff français espere un succes pour conclure la saison.",
+      "L'equipe pourra compter sur son arrière indiscutable pour cette affiche de prestige."
+    ]
+  },
+  {
+    id: "biathlon-jeanmonnot",
+    title: "Biathlon : Lou Jeanmonnot prepare la défense de sa couronne",
+    tags: ["sport"],
+    region: null,
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/YsDrZ0pXLhc2ujzxamsVbCPlnDc/fit-in/1500x843/filters:upscale():fill(blur)/2026/10/16/6ad1a724a9c5b053976144.jpg",
+    images: ["https://www.franceinfo.fr/pictures/mBDHrZGG6rw6BRff-wCLx_zhwhM/0x3:1897x1071/1500x843/2026/11/26/6b07e61c118a1012168391.jpg", "https://www.franceinfo.fr/pictures/mxRsNz1k3KAGfBLnO5mUcU5hYCc/0x0:5513x3101/1500x843/2026/11/25/6b06f6d9a7483001109443.jpg"],
+    source: "France Info",
+    summary: "La biathlete française se prepare chez elle pour defendre son titre lors de la saison a venir.",
+    content: [
+      "Lou Jeanmonnot s'entraîne a domicile pour preparer la défense de sa couronne en biathlon. La championne française vise a confirmer ses resultats.",
+      "Sa préparation inclut un travail physique et technique intensif. Les objectifs de la saison sont élevés.",
+      "Le biathlon français compte sur ses leaders pour briller sur la scène internationale."
+    ]
+  },
+  {
+    id: "riner-pain",
+    title: "Teddy Riner veut que les collégiens fassent du pain",
+    tags: ["france","sport"],
+    region: "Paris",
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/onESEaK2zvpZHN9O3bk_nKh4vgw/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/27/6b09821963b62795431378.jpg",
+    images: ["https://www.franceinfo.fr/pictures/SgPJ4n-WNva_Tn1bpbc8kqCtPog/0x0:1510x849/1500x843/2026/11/26/6b0849f6e0a01554004264.jpg", "https://www.franceinfo.fr/pictures/v5plfXVPhCkeQaLR_6l-bBJHG7k/0x69:1518x922/1500x843/2026/11/25/6b0735f53a2a6526267009.png"],
+    source: "France Info",
+    summary: "Le judoka multi-titre olympique souhaité que les collégiens apprennent a faire du pain dans le cadre educatif.",
+    content: [
+      "Teddy Riner a exprime le souhait que les collégiens apprennent a faire du pain, dans une demarche educative et de transmission du savoir-faire.",
+      "Cette initiative vise a reconnecter les jeunes avec les métiers manuels et les produits de base.",
+      "Elle s'inscrit dans une reflexion plus large sur l'education et la découverte des métiers."
+    ]
+  },
+  {
+    id: "fournier-sélectionneur",
+    title: "Evan Fournier recadre le sélectionneur turc après des propos controverses",
+    tags: ["sport"],
+    region: null,
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/FYvtNUo_LfIDwgO7RG-SNq7vz10/0x0:3789x2131/1500x843/2026/11/27/6b098e555d731624869238.jpg",
+    images: ["https://www.franceinfo.fr/pictures/3NEvg3aH-Wzr6McBcE4DxCXvjnU/0x53:1024x629/1500x843/2026/11/26/6b082d84061d3105509845.jpg", "https://www.franceinfo.fr/pictures/tXxZuNV28dAU4rWYADHiBYEB1Lw/0x393:5000x3206/1500x843/2026/11/26/6b07d88025d0b676622023.jpg"],
+    source: "France Info",
+    summary: "Le joueur de basket français a repondu fermement a des propos du sélectionneur turc sur la nationalité.",
+    content: [
+      "Evan Fournier a recadre le sélectionneur turc qui avait tenu des propos controverses sur la nationalité des joueurs. Le basketteur français a defendu la diversité de l'equipe de France.",
+      "Cette sortie a fait reacteur dans le monde du sport. Les federations rappellent l'importance du respect et de l'inclusion.",
+      "Le debat sur l'identite dans le sport de haut niveau reste vif."
+    ]
+  },
+  {
+    id: "parachutisme-record",
+    title: "Nouveau record du monde feminin de parachutisme en position haute",
+    tags: ["sport"],
+    region: null,
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/mhsjzNy7wcbNIkFz-5tqMuglCIc/1651x0:3571x3414/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/27/6b09981ddd4ce090223735.jpg",
+    images: ["https://www.franceinfo.fr/pictures/2F_QrKhuodGcwnc6JFIT6aFRF9Y/79x0:1224x644/1500x843/2026/11/26/6b07d2e2261f6988253963.jpg", "https://www.franceinfo.fr/pictures/zWlXOH1HuBh0n-ri7gsCwaB7tWk/0x312:3968x2544/1500x843/2026/11/26/6b07c5c90d2c8191676730.jpg"],
+    source: "France Info",
+    summary: "Un nouveau record du monde feminin de parachutisme en position haute a ete établi, avec des images impressionnantes.",
+    content: [
+      "Un nouveau record du monde feminin de parachutisme en position haute a ete établi. Les images de la performance sont spectaculaires.",
+      "Cette discipline exigeante mobilisé des equipes entieres et une préparation rigoureuse.",
+      "La performance a ete saluée par la communauté sportive internationale."
+    ]
+  },
+  {
+    id: "lepen-autonomie-outremer",
+    title: "Marine Le Pen prône une autonomie économique pour les territoires d'outre-mer",
+    tags: ["france","politique"],
+    region: "Outre-mer",
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/Z-MenS_XdHQp5h3Ztte_kUwx9PM/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/26/6b07e7f8d1010087230903.jpg",
+    images: ["https://www.franceinfo.fr/pictures/hyimx_n0ke5gnmA-YtRiyhigjsQ/0x61:1098x678/1500x843/2026/11/25/6b0744b7bdae0773791429.png", "https://www.franceinfo.fr/pictures/L7UapHqDEaDLC8mh0utANNful9Y/628x834:2946x2137/1500x843/2026/11/25/6b06affc45129871519242.jpg"],
+    source: "Le Monde",
+    summary: "La candidate a la présidentielle insiste sur l'importance stratégique des territoires d'outre-mer et leur autonomie économique.",
+    content: [
+      "Marine Le Pen a présenté son programme pour les outre-mer, prône une autonomie économique pour ces territoires et insiste sur leur importance stratégique.",
+      "Elle évoque la nécessité de développer les ressources locales et de renforcer la presence de l'Etat dans ces regions.",
+      "Cette annonce s'inscrit dans la course présidentielle et vise à séduire les électeurs des territoires ultramarins."
+    ]
+  },
+
+  {
+    id: "coree-pecheurs",
+    title: "Sept pêcheurs nord-coréens secourus par la Corée du Sud : six rapatriés, un souhaite faire défection",
+    tags: ["international"],
+    region: null,
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/1EqB807391ZruMkskRc3W4M7t1w/0x0:4256x2393/1500x843/2025/12/11/080-hl-mthomasset-2978225-693b372d4e08b534821988.jpg",
+    images: ["https://www.franceinfo.fr/pictures/EXdjca1xosCptI9VXaQ2Qjh4XDI/0x0:6000x3375/1500x843/2026/11/25/6b0696590a25f094064554.jpg", "https://www.franceinfo.fr/pictures/t0FrM3BwcS3Aw4O5hzhYTpCPsRQ/280x0:1368x612/1500x843/2026/11/25/6b06846e22f42873768429.jpg"],
+    source: "Le Monde",
+    summary: "Sept pêcheurs nord-coréens ont été secourus par la Corée du Sud dans des eaux internationales. Six ont été rapatriés à leur demande, le dernier souhaite faire défection.",
+    content: [
+      "Sept pêcheurs nord-coréens ont été secourus par la Corée du Sud dans des eaux internationales. Six d'entre eux ont été rapatriés à leur demande.",
+      "Le dernier a exprimé le souhait de faire défection. Les autorités sud-coréennes ont pris en charge sa demande conformément aux procédures en vigueur.",
+      "Cet épisode illustre les tensions persistantes dans la péninsule coréenne et la complexité des migrations dans la région."
+    ]
+  },
+  {
+    id: "onu-costa-rica",
+    title: "La rapporteuse spéciale de l'ONU pour les territoires palestiniens se voit refuser l'entrée au Costa Rica",
+    tags: ["international"],
+    region: null,
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/t3lFtv00GTE5Wy-cvWY6_y3z_hU/0x105:1384x884/1500x843/2026/11/27/6b098e6f16030424462860.png",
+    images: ["https://www.franceinfo.fr/pictures/Ola3-2dPBW5BdBibwS0YJfScbNg/0x123:992x681/1500x843/2026/11/24/6b05edb5d5df1641518784.png", "https://www.franceinfo.fr/pictures/FEdZxHCsWVVD5kFGRpI6sgc-N0Q/0x0:6528x3672/1500x843/2026/11/24/6b05be76c8e1a358738909.jpg"],
+    source: "Le Monde",
+    summary: "La rapporteuse spéciale des Nations unies pour les territoires palestiniens s'est vue refuser l'entrée au Costa Rica.",
+    content: [
+      "La rapporteuse spéciale des Nations unies pour les territoires palestiniens s'est vue refuser l'entrée au Costa Rica, dans un contexte de tensions diplomatiques.",
+      "Cette décision a été critiquée par des organisations de défense des droits humains qui dénoncent une entrave au travail des experts onusiens.",
+      "Le Costa Rica n'a pas précisé les raisons exactes de ce refus, qui alimente le débat sur l'accès des rapporteurs spéciaux aux territoires."
+    ]
+  },
+  {
+    id: "inde-mariage-xxl",
+    title: "En Inde, la cérémonie démesurée d'un député pour le mariage de sa fille",
+    tags: ["international"],
+    region: null,
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/4Dep4s0bZK9CDSRG2yfqCLABris/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/27/6b09975bbaa2d305557409.jpg",
+    images: ["https://www.franceinfo.fr/pictures/QSXIwp_x0lDzhpwu9OMxvEMtfOw/0x53:1034x634/1500x843/2026/11/24/6b059367ab250161073576.png", "https://www.franceinfo.fr/pictures/Qd5gE_QtL5mKWGsEQXeNDOHFg1E/0x53:1024x629/1500x843/2026/11/24/6b05700092f34385177757.jpg"],
+    source: "Le Monde",
+    summary: "Un mariage aux proportions XXL a été organisé par un député indien : 400 000 invités, 150 plats différents, 500 cuisiniers et 8 millions de friandises.",
+    content: [
+      "Un député de l'État du Bihar a organisé un mariage aux proportions démesurées pour sa fille : 400 000 invités, 150 plats différents, 500 cuisiniers et 8 millions de friandises.",
+      "En Inde, où la corruption gangrène la politique, les élus multiplient ces fêtes démesurées pour étaler leur richesse et leur puissance.",
+      "Ce phénomène soulève des questions sur les inégalités et l'usage des fonds publics par les représentants politiques."
+    ]
+  },
+  {
+    id: "suede-extreme-droite",
+    title: "En Suède, face à l'extrême droite, une nouvelle digue cède",
+    tags: ["international"],
+    region: null,
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/87A1Z-Y56NHvKu5VgHeNXP-pAAk/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/26/6b083f102870d265792955.jpg",
+    images: ["https://www.franceinfo.fr/pictures/MnLscgBXeHRORY0aiYnLgZaItrM/0x430:8256x5074/1500x843/2026/11/24/6b054e24bb7c1732575953.jpg", "https://www.franceinfo.fr/pictures/zLNbn9EmrBPuzZtzhHlXkEkx02Y/75x0:1188x626/1500x843/2026/11/24/6b053653312e0633101234.jpg"],
+    source: "Le Monde",
+    summary: "Le Parti du centre a décidé de soutenir le conservateur Ulf Kristersson, abandonnant son refus de collaborer avec les Démocrates de Suède.",
+    content: [
+      "Le Parti du centre avait fait de son refus de collaborer avec les Démocrates de Suède un totem. Jeudi 26 novembre, il y a renoncé en décidant de soutenir le conservateur Ulf Kristersson.",
+      "Cette décision marque une nouvelle étape dans la normalisation de l'extrême droite suédoise au sein du système politique.",
+      "Les observateurs s'interrogent sur les conséquences pour la stabilité du gouvernement et le débat démocratique."
+    ]
+  },
+  {
+    id: "eswatini-suicide",
+    title: "Le suicide d'un Sri-Lankais en Eswatini éclaire la politique migratoire du Royaume-Uni",
+    tags: ["international"],
+    region: null,
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/EqUOasL-B4GlqkMnfbtwZ42D8OU/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/25/6b071a4fdc6ae696348410.jpg",
+    images: ["https://www.franceinfo.fr/pictures/LmAGuF0TjNuhNoVDkY5pcFTyhlU/84x0:1170x611/1500x843/2026/11/20/6b00c3c36de29979774544.jpg", "https://www.franceinfo.fr/pictures/MR91Uw6Pirx3nYINbhi3wTx9AZY/0x53:1024x629/1500x843/2026/11/19/6afe921c9d949069811844.jpg"],
+    source: "Le Monde",
+    summary: "Un ressortissant sri-lankais condamné pour agressions sexuelles s'est suicidé en Eswatini après avoir été envoyé dans le cadre d'un accord migratoire bilatéral opaque.",
+    content: [
+      "Kishanth Peramalya, ressortissant sri-lankais condamné pour agressions sexuelles, a été retenu quatre ans sur l'île britannique de Diego Garcia puis envoyé en Eswatini dans le cadre d'un accord migratoire bilatéral opaque.",
+      "L'homme s'est suicidé dans ce pays d'Afrique australe en septembre. Le drame jette une lumière crue sur la politique migratoire du Royaume-Uni.",
+      "Les organisations de défense des droits humains dénoncent l'opacité de ces accords et leurs conséquences humaines."
+    ]
+  },
+  {
+    id: "serbie-presidentielle",
+    title: "En Serbie, un professeur de chimie novice en politique sera candidat à la présidentielle",
+    tags: ["international"],
+    region: null,
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/7DkshWfqrJBPMIZ_TF9VNFIJN2o/0x650:6240x4160/1500x843/2026/11/27/6b0939d2b2ac1136108669.jpg",
+    images: ["https://www.franceinfo.fr/pictures/6Qwwu71cOtBbSW-5fZVcTWfBaow/0x116:7247x4192/1500x843/2026/11/19/6afe95e77d10f308758322.jpg", "https://www.franceinfo.fr/pictures/t1aaq2gmeIhewBvAzPP2x0QkT4Q/0x0:4976x2799/1500x843/2026/11/26/6b080bbaa2536556896174.jpg"],
+    source: "Le Monde",
+    summary: "Radomir Saicic, professeur à la faculté de chimie de Belgrade, sera le candidat du mouvement des étudiants à l'élection présidentielle du 27 décembre.",
+    content: [
+      "Radomir Saicic, professeur à la faculté de chimie de Belgrade, avait été élu en octobre au sein de la Liste étudiante, grande vainqueure des législatives.",
+      "Il sera le candidat du mouvement des étudiants à l'élection présidentielle, scrutin principalement honorifique, qui aura lieu le 27 décembre.",
+      "Cette candidature illustre l'émergence d'une nouvelle génération politique dans le pays."
+    ]
+  },
+  {
+    id: "guinee-bissau-junte",
+    title: "En Guinée-Bissau, la junte reporte à novembre 2028 les élections",
+    tags: ["international"],
+    region: null,
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/rwFo8lf5nIZ8r_FZv42rZM5d5-w/0x0:1024x576/1500x843/2026/11/18/6afda1344b564861315747.jpg",
+    images: ["https://www.franceinfo.fr/pictures/hf_Pk0DdgtICrVvDDNrtBVwryiQ/0x105:5616x3264/1500x843/2026/11/25/6b06a3ca20271994044012.jpg", "https://www.franceinfo.fr/pictures/4Vr3w-q-2CBs_clyQv9gcNmm-QM/0x0:1920x1080/1500x843/2026/11/19/6afeae5941a4e764965401.jpg"],
+    source: "Le Monde",
+    summary: "La junte au pouvoir en Guinée-Bissau a reporté à novembre 2028 les élections présidentielle et législatives, prolongeant de deux ans la transition militaire.",
+    content: [
+      "La junte au pouvoir en Guinée-Bissau a reporté à novembre 2028 les élections présidentielle et législatives. Le terme de la transition était prévu pour le 6 décembre prochain.",
+      "Cette décision prolonge de deux ans le pouvoir des militaires et suscite des inquiétudes sur la démocratie dans le pays.",
+      "La communauté internationale a appelé au respect du calendrier électoral et à un retour rapide à l'ordre constitutionnel."
+    ]
+  },
+  {
+    id: "uk-cyberincident",
+    title: "Royaume-Uni : le ministère du travail déclare un cyberincident",
+    tags: ["international"],
+    region: null,
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/bfZn5PxcSSsTIgPJ5EU0j2QsS2U/0x189:1088x801/1500x843/2026/09/03/6a992508536db717738511.jpg",
+    images: ["https://www.franceinfo.fr/pictures/NNDMP2yRjla1x343nz8EzlMjTmU/0x0:1024x576/1500x843/2026/11/20/6b004e1f214a8223187579.jpg", "https://www.franceinfo.fr/pictures/d2cDqLvHkorxR2lkQWuZ1Dgnx6I/0x47:3313x1910/1500x843/2026/11/18/6afdb3a8b1753348825323.jpg"],
+    source: "Le Monde",
+    summary: "Le ministère du travail britannique a déclaré un cyberincident et mis plusieurs de ses services hors ligne.",
+    content: [
+      "L'administration britannique, qui travaille sur des systèmes informatiques très anciens, enquête pour rétablir les services en ligne dès que possible.",
+      "Les versements des allocations et des retraites ne sont pas affectés selon les autorités.",
+      "Cet incident illustre la vulnérabilité des infrastructures numériques des États face aux cyberattaques."
+    ]
+  },
+  {
+    id: "espagne-ibiza-remorque",
+    title: "Espagne : le navire naufragé au large d'Ibiza va être remorqué",
+    tags: ["international"],
+    region: null,
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/UEcBJlDdKgFdMT6ZlW2TybO69to/0x208:3189x2002/1500x843/2026/11/27/6b095a4e219d8974980382.jpg",
+    images: ["https://www.franceinfo.fr/pictures/gTmxWvHdtf7ch482N9-gNdt9-1Y/0x0:1920x1080/1500x843/2026/11/16/6afb111a55e76564993826.jpg", "https://www.franceinfo.fr/pictures/jY5xWfIrTxslgCmV__zgwzQ2ASI/0x0:4569x2570/1500x843/2026/11/16/6afa9f7b22820619851102.jpg"],
+    source: "Le Monde",
+    summary: "Le chef du gouvernement espagnol annonce que le navire naufragé au large d'Ibiza va être remorqué, sans fuite de carburant observée.",
+    content: [
+      "Le premier ministre espagnol Pedro Sanchez a annoncé que le navire naufragé au large d'Ibiza va être remorqué. L'entreprise propriétaire assure qu'il n'y a pas de fuite de carburant ni de pollution.",
+      "Les causes exactes de l'incident restent inconnues. Une inspection de la coque a été réalisée.",
+      "Ce naufrage a causé la mort d'un marin et fait plusieurs blessés parmi l'équipage."
+    ]
+  },
+  {
+    id: "nz-legislatives",
+    title: "Législatives en Nouvelle-Zélande : la coalition du premier ministre perd la majorité",
+    tags: ["international"],
+    region: null,
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/BRSsQ_rN8ECOZgN84QtMl7BfDZY/0x54:1227x744/1500x843/2026/11/27/6b093fae12a30487414297.jpg",
+    images: ["https://www.franceinfo.fr/pictures/984aaX_B8mXgcREyPgXPu1w4kWA/0x53:1024x629/1500x843/2026/11/13/6af722410effd626309697.jpg", "https://www.franceinfo.fr/pictures/9sQ3z8ZvOfnb9LVM39XfUSkoUVs/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/12/6af6303bd7aa7901687856.jpg"],
+    source: "Le Monde",
+    summary: "La coalition menée par Christopher Luxon remporte 65 sièges, soit un de moins que le seuil de la majorité absolue.",
+    content: [
+      "La coalition menée par le premier ministre conservateur Christopher Luxon remporte 65 sièges, soit un de moins que le seuil de la majorité absolue dans l'assemblée de 130 élus.",
+      "Ce résultat fragilise le gouvernement et ouvre une période d'incertitude politique.",
+      "Les négociations pour former une majorité vont s'engager dans les prochains jours."
+    ]
+  },
+  {
+    id: "usa-tempetes",
+    title: "Tempêtes aux États-Unis : plus de 900 000 foyers sans électricité le jour de Thanksgiving",
+    tags: ["international"],
+    region: null,
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/L1hw0KKzm8k1A9Myxabw6Xc9j2g/0x0:5740x3228/1500x843/2026/11/26/6b08176dba999543106762.jpg",
+    images: ["https://www.franceinfo.fr/pictures/zO-I0eHIoMkAA4iPo_F6RpKx2Sc/127x0:1373x701/1500x843/2026/11/12/6af61baf59732078440408.jpg", "https://www.franceinfo.fr/pictures/PBb2eUY_Dbkad7p2vVWqNJbIZHk/0x0:1920x1080/1500x843/2026/11/09/6af23cf838e2f955323049.jpg"],
+    source: "Le Monde",
+    summary: "De fortes pluies, du vent violent et des inondations côtières ont affecté l'est des États-Unis en ce jour férié.",
+    content: [
+      "De fortes pluies, du vent violent et des inondations côtières ont affecté l'est des États-Unis le jour de Thanksgiving, privant plus de 900 000 foyers d'électricité.",
+      "Les services météorologiques ont mis en garde contre des conditions dangereuses dans plusieurs États.",
+      "Les secours ont été mobilisés pour rétablir l'électricité et venir en aide aux sinistrés."
+    ]
+  },
+  {
+    id: "hongkong-incendie",
+    title: "À Hongkong, un an après l'incendie meurtrier, les autorités pointent des défaillances",
+    tags: ["international"],
+    region: null,
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/FsLXvc5S4WI93Gtg-UjYI3Udnx8/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/22/6b02de7214102472426693.png",
+    images: ["https://www.franceinfo.fr/pictures/K3OHLFww1_5AbzJh_fGnWfJpKOY/96x0:933x471/1500x843/2026/11/08/6af0518888ba5043109275.jpg", "https://www.franceinfo.fr/pictures/cnqq-kVM4_5YO5qg0cqrYpqdRks/0x0:1920x1080/1500x843/2026/11/04/6aeb22eda452d047847966.png"],
+    source: "Le Monde",
+    summary: "Un an après l'incendie qui a fait 168 morts, le rapport d'enquête pointe corruption et négligence.",
+    content: [
+      "Des milliers de Hongkongais sont retournés le 26 novembre sur les lieux de la catastrophe qui avait fait 168 morts.",
+      "Selon le rapport d'enquête, l'incendie des immeubles est le résultat d'un mélange de corruption et de fraude, assorti de négligence.",
+      "Les autorités refusent d'organiser une cérémonie officielle, suscitant la colère des familles de victimes."
+    ]
+  },
+  {
+    id: "ethiopie-tigre",
+    title: "En Éthiopie, le Tigré subit une sécheresse aggravée par El Niño",
+    tags: ["international"],
+    region: null,
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/2lIbsH3I6M6aZQsh9ytSKyUglq8/0x87:1024x663/1500x843/2026/10/17/6ad39b953da15460570967.jpg",
+    images: ["https://www.franceinfo.fr/pictures/lZe7zx-nL3AJJGrvBd0DMPP828w/84x0:1239x650/1500x843/2026/10/30/6ae4b43a3c27f191542132.jpg", "https://www.franceinfo.fr/pictures/NkkLxfKeTq_4K8htk8q3FYt4cv0/0x63:3375x1961/1500x843/2026/10/30/6ae48d33be9f0063560267.jpg"],
+    source: "Le Monde",
+    summary: "Les précipitations dans l'est du Tigré ont représenté moins de 60 % de la moyenne saisonnière, causant une récolte quasi nulle.",
+    content: [
+      "Affectées par le phénomène climatique intense El Niño, les précipitations dans l'est de la région du Tigré ont représenté moins de 60 % de la moyenne saisonnière.",
+      "Des agriculteurs déplorent une récolte de céréales quasi nulle. La région, déjà touchée par la guerre, subit une crise humanitaire.",
+      "Les organisations humanitaires alertent sur le risque de famine et appellent à une aide d'urgence."
+    ]
+  },
+  {
+    id: "grece-pfas",
+    title: "En Grèce, un site immobilier de luxe fortement contaminé aux PFAS",
+    tags: ["international"],
+    region: null,
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/anuvcAYuVJki1I7M5yM8DCM9_24/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/25/6b06afdfcd74f970408186.png",
+    images: ["https://www.franceinfo.fr/pictures/Riiq-YijNyYoyDI6wSf5XDMFqeM/12x0:943x524/1500x843/2026/10/27/6ae0cad96e0a3956733247.jpg", "https://www.franceinfo.fr/pictures/FvuH1ierUWHllDFvQ_eoCGBmcy0/0x430:8256x5074/1500x843/2026/10/22/6ad99a1c5c72a605293018.jpg"],
+    source: "Le Monde",
+    summary: "Le site de l'ancien aéroport d'Athènes, en cours de transformation en quartier résidentiel haut de gamme, est fortement contaminé aux PFAS.",
+    content: [
+      "Le site de l'ancien aéroport d'Athènes, en cours de transformation en quartier résidentiel haut de gamme, est fortement contaminé aux polluants éternels.",
+      "Cette information ne figure pas dans les documents du promoteur Lamda, selon une enquête de Reporters United et du Monde.",
+      "Cette affaire soulève des questions sur la transparence des projets immobiliers et la protection de l'environnement."
+    ]
+  },
+  {
+    id: "nepal-disparus",
+    title: "Le Népal s'apprête à déclarer mortes les plus de 5 000 personnes disparues dans les inondations",
+    tags: ["international"],
+    region: null,
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/m1ElILJfnKZkGIG847CGq51wcNY/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/23/6b047a273fc16249028441.png",
+    images: ["https://www.franceinfo.fr/pictures/wZk-uwdjEuISSuYxdUZC_FTG8XE/0x0:7407x4166/1500x843/2026/10/19/6ad5e76e1d5dc803163742.jpg", "https://www.franceinfo.fr/pictures/B7vtS6N2KpnIve01FBc7FD4SzJQ/171x0:1331x652/1500x843/2026/10/21/6ad859d1e9e44141489873.jpg"],
+    source: "Le Monde",
+    summary: "La législation népalaise a été modifiée pour réduire le délai d'attente pour déclarer des disparus officiellement morts.",
+    content: [
+      "Au mois d'octobre, la législation népalaise a été modifiée pour réduire de douze ans à environ six semaines le délai d'attente pour déclarer des disparus officiellement morts.",
+      "Plus de 5 000 personnes sont portées disparues dans les inondations de l'Himalaya.",
+      "Cette modification vise à permettre aux familles de faire leur deuil et d'accéder aux aides."
+    ]
+  },
+  {
+    id: "californie-marees",
+    title: "En images : de grandes marées inondent le littoral californien",
+    tags: ["international"],
+    region: null,
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/nY1XRQ0pwdDImrUUUKcuyOBmTvc/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/26/6b082285ce813459025089.png",
+    images: ["https://www.franceinfo.fr/pictures/s5HO68Ph6zrWujvpd-KbazyLbxk/0x59:1024x635/1500x843/2026/10/19/6ad60f5818c88128657386.jpg", "https://www.franceinfo.fr/pictures/BDhm43HB-8DIKw4q3cqwrKyMa24/0x260:3984x2501/1500x843/2026/10/18/6ad4d42ddea53578578125.jpg"],
+    source: "Le Monde",
+    summary: "L'amplitude de ces marées est accentuée par le réchauffement climatique et par un épisode El Niño très intense.",
+    content: [
+      "De grandes marées ont inondé le littoral californien. L'amplitude de ces marées est accentuée par le réchauffement climatique et par un épisode El Niño très intense.",
+      "Les autorités ont mis en garde les riverains et fermé certaines routes côtières.",
+      "Ce phénomène illustre les conséquences du changement climatique sur les côtes."
+    ]
+  },
+  {
+    id: "floride-bacterie",
+    title: "Après avoir mangé des huîtres en Floride, elle meurt douze heures après son admission",
+    tags: ["international"],
+    region: null,
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/UkLtgKgZXbzG0Bxzdqd7OfXCK2c/0x0:4405x2477/1500x843/2026/11/26/6b08a2221b1d5343671748.jpg",
+    images: ["https://www.franceinfo.fr/pictures/VAPGz1PFfv55yqTpmbNp2nbQHBw/0x625:6000x4000/1500x843/2026/10/16/6ad1e8f615119563148332.jpg", "https://www.franceinfo.fr/pictures/Fq-xjedpWL8nF95zdIqBiD_x6-o/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/10/12/6acc98f2783e6786951137.png"],
+    source: "Le Monde",
+    summary: "La bactérie Vibrio vulnificus, présente dans les eaux côtières chaudes, peut provoquer une infection nécrosante fulgurante.",
+    content: [
+      "Présente dans les eaux côtières chaudes et saumâtres, la bactérie Vibrio vulnificus peut provoquer une infection nécrosante de la peau et des tissus mous, à l'évolution fulgurante en 24 heures.",
+      "Une femme est décédée douze heures après son admission à l'hôpital après avoir mangé des huîtres en Floride.",
+      "Les observations récentes éclairent les modes de contamination et les signes qui doivent alerter."
+    ]
+  },
+  {
+    id: "cop31-antalya",
+    title: "Après l'échec de la COP31 à Antalya, la diplomatie climatique confrontée à un chantier gigantesque",
+    tags: ["international"],
+    region: null,
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/docs/desk3/shared/layouts/faq/img/cover-faq-climate.png",
+    images: ["https://www.franceinfo.fr/pictures/-5_JcOLi4cnuRgQT1Byet7wQxf8/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/10/03/6ac0fe76deb19087331617.jpg", "https://www.franceinfo.fr/pictures/Nuz2i1l6wybby5_c4ACIw0YJKC8/0x16:613x360/1500x843/2026/09/28/6ababed74f030493103061.jpg"],
+    source: "Le Monde",
+    summary: "Les 194 parties ont quitté la Turquie sans parvenir à un accord sur la décision finale.",
+    content: [
+      "Les 194 parties ont quitté la Turquie, dimanche 22 novembre, sans parvenir à un accord sur la décision finale, soulevant de nombreuses questions quant au rôle des futures conférences mondiales.",
+      "Cette impasse souligne les difficultés de la diplomatie climatique multilatérale.",
+      "Les experts appellent à repenser le format et les ambitions des prochaines COP."
+    ]
+  },
+  {
+    id: "transport-maritime",
+    title: "Les vents contraires du transport maritime mondial font un vainqueur : le fret aérien",
+    tags: ["international"],
+    region: null,
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/zejoSgGQIxdKIiKVtpcDuhfNq_4/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/23/6b0439ba39e42558480787.jpg",
+    images: ["https://www.franceinfo.fr/pictures/BDGV5wWU8W4nxEWMwa9TKWm9bss/0x432:4608x3024/1500x843/2026/09/15/6aa8f4b9ee20a409510597.jpg", "https://www.franceinfo.fr/pictures/kbig6xfMlR1A9qIIAmBYS2bzlUs/0x143:1376x917/1500x843/2026/11/27/6b09a21289eac844901522.png"],
+    source: "Le Monde",
+    summary: "La nouvelle salve de droits de douane américains et les perturbations liées au conflit au Moyen-Orient affectent le transport maritime.",
+    content: [
+      "La nouvelle salve de droits de douane américains et les perturbations en chaîne liées au conflit au Moyen-Orient affectent durablement le transport international des marchandises par voie d'océan.",
+      "Le fret aérien tire son épingle du jeu et devient une alternative privilégiée.",
+      "Les coûts logistiques mondiaux restent sous pression."
+    ]
+  },
+  {
+    id: "bce-climat",
+    title: "Pour mettre la politique monétaire au service de la transition écologique, un 'pivert' à la BCE",
+    tags: ["international"],
+    region: null,
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/PuWtnqe_YAdTY70FABIP4srChDw/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/22/6b02f8a50f8a8774683684.png",
+    images: ["https://www.franceinfo.fr/pictures/Hg2PY9my-SUEcRAFu5tcQUYRfTw/0x76:1426x879/1500x843/2026/11/25/6b06e837f082a226444366.png", "https://www.franceinfo.fr/pictures/TAZQ4_h9x3X8Bq8fPJOl2nq4N3E/0x172:3798x2308/1500x843/2026/11/26/6b07c7d2aa62e344678335.jpg"],
+    source: "Le Monde",
+    summary: "La BCE, qui changera de présidence au début de 2027, doit intégrer les enjeux climatiques dans son action.",
+    content: [
+      "La Banque centrale européenne, qui va changer de présidence au début de 2027, doit faire usage d'outils comme les taux différenciés afin d'intégrer les enjeux climatiques dans son action.",
+      "L'économiste Jézabel Couppey-Soubeyran plaide pour une politique monétaire au service de la transition écologique.",
+      "Ce débat s'inscrit dans la réflexion sur le rôle des banques centrales face au changement climatique."
+    ]
+  },
+  {
+    id: "logement-multiproprietaires",
+    title: "Logement : plus de la moitié du parc privé aux mains de multipropriétaires",
+    tags: ["france"],
+    region: "Paris",
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/Ux14dQXzzkkxDC7oPULmhtMy5Lk/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/20/6b005523557a1148026944.jpg",
+    images: ["https://www.franceinfo.fr/pictures/vPGFhvAPl1m6JFvRkNy4bdoKx-o/0x212:5000x3025/1500x843/2026/11/27/6b09632caff4f797073723.jpg", "https://www.franceinfo.fr/pictures/zbBD5z1WA0ORtoRdzpoeaVT1oWM/0x0:1920x1080/1500x843/2026/11/27/6b095ebe5609d232120544.jpg"],
+    source: "Le Monde",
+    summary: "Les propriétaires de plusieurs biens immobiliers possèdent 54 % des logements privés, selon un rapport de recherche.",
+    content: [
+      "Les propriétaires de plusieurs biens immobiliers possèdent 54 % des logements privés, montre un rapport de recherche qui analyse aussi les causes et les effets de cette nouvelle donne.",
+      "Cette concentration soulève des questions sur l'accès au logement pour ceux qui cherchent à se loger.",
+      "Les politiques publiques sont appelées à s'adapter à cette réalité."
+    ]
+  },
+  {
+    id: "depardieu-proces",
+    title: "Renvoi de Gérard Depardieu en procès pour viol : Charlotte Arnould se réjouit d'une 'vraie victoire'",
+    tags: ["france"],
+    region: "Paris",
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/9n1VXiMSFLyeJDElYrzcjDK5A7U/0x0:900x1600/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/25/6b06e5197afd0047077566.jpg",
+    images: ["https://www.franceinfo.fr/pictures/XAtEsKgoebsZlBGC3nXqCMA01_c/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/27/6b09abb626892067180056.jpg", "https://www.franceinfo.fr/pictures/k3eZFXlzyExk8vA3yJUFvf1kEKM/0x79:1280x799/1500x843/2026/11/27/6b099c1b69c1e802771018.png"],
+    source: "Le Monde",
+    summary: "La cour d'appel de Paris a confirmé le renvoi de l'acteur en procès pour une partie des viols dénoncés.",
+    content: [
+      "La cour d'appel de Paris a confirmé, jeudi 26 novembre, le renvoi de l'acteur en procès pour une partie des viols dénoncés par la comédienne Charlotte Arnould.",
+      "Celle-ci s'est réjouie d'une 'vraie victoire' après cette décision.",
+      "Ce dossier judiciaire majeur continue de faire débat dans le monde du cinéma et de la société."
+    ]
+  },
+  {
+    id: "rue-trevise",
+    title: "Procès de l'explosion de la rue de Trévise : les avocats rendent hommage aux victimes",
+    tags: ["france"],
+    region: "Paris",
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/vSaPWSRIECMsg6yOj1nqUQt9qIg/0x0:2000x1125/1500x843/2026/11/19/6afef8f20352c032597013.jpg",
+    images: ["https://www.franceinfo.fr/pictures/tdFONmfmcBK9dKYCT6x5bnkV9hs/0x0:1495x840/1500x843/2026/11/27/6b09a23dd3f19792808040.jpg", "https://www.franceinfo.fr/pictures/VeZgY_aE9tc7NgH4vVVBx1hA17Q/0x95:1420x894/1500x843/2026/11/27/6b0995e5b3a7c798595436.png"],
+    source: "Le Monde",
+    summary: "Le procès a souligné la négligence et l'imprudence institutionnalisées de la Ville de Paris et de la société CIPA.",
+    content: [
+      "Trois jours de plaidoiries ont souligné la négligence et l'imprudence institutionnalisées de la Ville de Paris et de la société CIPA, le syndic du numéro 6 de la rue de Trévise.",
+      "Les avocats des parties civiles ont rendu hommage aux victimes et réfuté la thèse de la fatalité.",
+      "Ce procès est un moment clé pour les familles des victimes de l'explosion."
+    ]
+  },
+  {
+    id: "louis-degos",
+    title: "Louis Degos, bâtonnier de Paris : 'L'État a oublié un principe essentiel de droit : la juste mesure'",
+    tags: ["france","politique"],
+    region: "Paris",
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/tu7QSO_5W_gmIvzofijZKwoMgEM/0x0:1920x1080/1500x843/2026/11/25/6b07178bb09c4599785608.jpg",
+    images: ["https://www.franceinfo.fr/pictures/AJT6kHZOrNaUjkS7fsLVUs9H578/0x53:1552x926/1500x843/2026/11/27/6b098c99c88e0407318344.png", "https://www.franceinfo.fr/pictures/FPqHZibfR1t8dp96Rj4y2cKmlVA/0x6:752x429/1500x843/2026/11/27/6b09892845267836637222.png"],
+    source: "Le Monde",
+    summary: "Le représentant élu des avocats parisiens lance un appel au respect de l'État de droit.",
+    content: [
+      "Le représentant élu des avocats parisiens lance un appel au respect de l'État de droit, remis en cause, selon lui, autant par l'État face aux manifestations que dans les propositions de nombreux candidats à la présidentielle.",
+      "Il critique l'absence de juste mesure dans les réponses apportées aux mouvements sociaux.",
+      "Cette prise de position alimente le débat sur l'équilibre entre sécurité et libertés."
+    ]
+  },
+  {
+    id: "trail-terrils",
+    title: "Dans le Pas-de-Calais, le trail met les terrils en péril",
+    tags: ["france"],
+    region: "Hauts-de-France",
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/qFpAB1VrOon3lJTgIpkWQvrMdO4/0x18:1024x594/1500x843/2026/11/10/6af32992b1d70600880816.jpg",
+    images: ["https://www.franceinfo.fr/pictures/cY2q3jQBbTloFsf4MjUcy7MtXSc/136x0:1450x739/1500x843/2026/11/27/6b0985866060e549266480.jpg", "https://www.franceinfo.fr/pictures/SLJrt-ZBCR3xGR6NYpno7If2vT0/0x6:893x508/1500x843/2026/11/27/6b097cb4d88ed787851782.jpg"],
+    source: "Le Monde",
+    summary: "À Loos-en-Gohelle, la pratique du trail dégrade les sols fragiles des anciens sites miniers et menace la biodiversité.",
+    content: [
+      "À Loos-en-Gohelle, les collines pentues des anciens sites miniers sont prisées des traileurs, qui viennent s'y entraîner et participer à des courses.",
+      "Cette pratique ainsi que le nombre important de visiteurs dégradent les sols fragiles et menace la riche biodiversité du lieu.",
+      "Les autorités locales cherchent un équilibre entre promotion du territoire et préservation environnementale."
+    ]
+  },
+  {
+    id: "collision-ter-aube",
+    title: "Dans l'Aube, une collision entre un TER et un poids lourd fait treize blessés légers",
+    tags: ["france"],
+    region: "Grand Est",
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/I-Xf1hoa4wJ8g0SCtM9fVt241Kc/6x0:1408x789/1500x843/2026/11/27/6b09789e3d12d537390833.jpg",
+    images: ["https://www.franceinfo.fr/pictures/AvJjBPcEkRojbnJP1i1PO-VvVG4/0x0:1200x675/1500x843/2026/11/27/6b095db3581db939671024.jpeg", "https://www.franceinfo.fr/pictures/KaiFrcyKd-PnDfeFbeztrJmm4z4/0x32:1277x750/1500x843/2026/11/27/6b0959544fc12245686466.jpg"],
+    source: "Le Monde",
+    summary: "La collision a eu lieu sur une plateforme de travaux à proximité d'un passage à niveau dans l'agglomération de Troyes.",
+    content: [
+      "La collision a eu lieu sur une plateforme de travaux à proximité d'un passage à niveau, dans l'agglomération de Troyes.",
+      "Le conducteur du train régional et celui du poids lourd figurent parmi les treize blessés légers.",
+      "Une enquête a été ouverte pour déterminer les circonstances exactes de l'accident."
+    ]
+  },
+  {
+    id: "marches-noel",
+    title: "Les marchés de Noël ouverts pendant les manifestations du 28 novembre constituent 'une vulnérabilité'",
+    tags: ["france"],
+    region: "Paris",
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/VcjVoWY1Y7XWp73feQobweF2edM/18x0:1274x706/1500x843/2026/11/27/6b092bf6a6ba7628837013.jpg",
+    images: ["https://www.franceinfo.fr/pictures/1Ej35Xhyl4k38IgjGyTn60zLlTI/0x580:5469x3648/1500x843/2022/07/05/phpQC8Vyo.jpg", "https://www.franceinfo.fr/pictures/x5i_R39I1_WQY4uBg0AKGOj-Wys/0x0:900x1600/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/26/6b0824eec2098544675569.jpg"],
+    source: "Le Monde",
+    summary: "Le ministre de l'intérieur avertit du risque de cortèges non autorisés lors des marchés de Noël.",
+    content: [
+      "Les marchés de Noël ouverts pendant les manifestations du 28 novembre constituent une vulnérabilité supplémentaire, selon le ministre de l'intérieur Laurent Nuñez.",
+      "Cette journée comportera le risque de voir plusieurs cortèges non autorisés se former, dans le but de rechercher l'affrontement avec les forces de l'ordre.",
+      "Un télégramme a été adressé aux préfets et aux responsables de sécurité."
+    ]
+  },
+  {
+    id: "passoires-thermiques",
+    title: "Fin de l'interdiction des passoires thermiques à la location : consternation des professionnels",
+    tags: ["france","politique"],
+    region: "Paris",
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/PygcEaUj7NWMmMWKJZXLT2kxKls/0x0:1024x576/1500x843/2026/11/19/6afedc7610280374094994.jpg",
+    images: ["https://www.franceinfo.fr/pictures/0iGa2R7atJHoyz_nUJaL-jYq9oI/0x0:1521x856/1500x843/2026/11/26/6b085058dc256241589850.jpg", "https://www.franceinfo.fr/pictures/mxHuMCl_srPiHS5OiJa9t-W09CE/0x6:1496x848/1500x843/2026/11/26/6b08334f401fe375851103.jpg"],
+    source: "Le Monde",
+    summary: "L'amendement du Rassemblement national va supprimer l'un des derniers moteurs de travaux de rénovation énergétique.",
+    content: [
+      "L'amendement du Rassemblement national, adopté à l'Assemblée nationale dans le cadre du projet de loi logement voté solennellement mardi 24 novembre, va supprimer l'un des derniers moteurs de travaux.",
+      "Aux Assises de la rénovation énergétique, les professionnels du secteur ont exprimé leur consternation.",
+      "Ce débat illustre les tensions entre objectifs climatiques et contraintes économiques."
+    ]
+  },
+  {
+    id: "rocquigny-rn",
+    title: "Christian de Rocquigny, procureur surpris au siège du RN, a admis sa connaissance de l'affaire des fuites",
+    tags: ["france","politique"],
+    region: "Paris",
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/TaBJLXrTpSyyOmZ0gHpxqCfe2JI/0x0:3532x1986/1500x843/2026/11/15/6af9c151dedb3680763166.jpg",
+    images: ["https://www.franceinfo.fr/pictures/xHl2cfCoAvALgrCge0bo_tB5rns/71x0:1207x639/1500x843/2026/11/26/6b08263b024bf358394927.jpg", "https://www.franceinfo.fr/pictures/xtGkcxnrEWNIYSr1OTiNRT0wmeU/0x312:6000x3687/1500x843/2026/11/26/6b082239e2649405717295.jpg"],
+    source: "Le Monde",
+    summary: "Lors d'une perquisition de l'IGPN, Christian de Rocquigny, procureur adjoint de Paris, a été aperçu dans les locaux du RN.",
+    content: [
+      "Lors d'une perquisition de l'IGPN, Christian de Rocquigny, procureur adjoint de Paris, a été aperçu dans les locaux du Rassemblement national.",
+      "Il a admis qu'il avait connaissance de l'affaire des fuites. Cette affaire alimente le débat sur l'indépendance de la justice.",
+      "Les investigations se poursuivent pour établir les responsabilités."
+    ]
+  },
+  {
+    id: "le-pen-rocquigny",
+    title: "Marine Le Pen veut contraindre les journalistes à respecter le secret de l'instruction",
+    tags: ["france","politique"],
+    region: "Paris",
+    date: "2026-11-27",
+    image: "https://www.franceinfo.fr/pictures/srRsMCx4J4TK07nVQa_V7BASLe8/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/24/6b0550d5900c0680499913.png",
+    images: ["https://www.franceinfo.fr/pictures/YUwexN9RCVNbay0V1nvAVBRlHlU/0x17:1206x695/1500x843/2026/11/18/6afd94a1185b2546249174.png", "https://www.franceinfo.fr/pictures/72UNOt34Ow5_ac7pU_VHEfM_QiM/0x32:1024x608/1500x843/2026/11/18/6afd560f878f6069923661.jpg"],
+    source: "Le Monde",
+    summary: "Interrogée lors d'un point presse, Marine Le Pen a déclaré que les médias ne pourraient plus diffuser certaines informations judiciaires.",
+    content: [
+      "Interrogée par notre journaliste politique Corentin Lesueur lors d'un point presse, Marine Le Pen a déclaré : 'Les médias ne pourront plus en toute impunité effectuer des recels de violation du secret de l'enquête et de l'instruction'.",
+      "Cette proposition intervient dans un contexte de tensions entre le pouvoir judiciaire et la classe politique.",
+      "Les organisations de journalistes ont réagi en dénonçant une atteinte à la liberté d'informer."
+    ]
+  },
+{
+  "id": "oiseaux-hiver",
+  "title": "Est-ce utile de nourrir les oiseaux l'hiver ?",
+  "tags": [
+    "france"
+  ],
+  "region": "Paris",
+  "date": "2026-11-27",
+  "image": "https://www.franceinfo.fr/pictures/3GO3raqaoSbtFX_X1YeNuVQUX94/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/27/6b0995870edbd614266097.png",
+  "images": ["https://www.franceinfo.fr/pictures/0BPYE0wyl_AXv7ZVC-gSxlKP3-s/0x30:1600x930/1500x843/2026/11/17/6afc23146cc3e326800607.jpg", "https://www.franceinfo.fr/pictures/G4AQvpwZV_hSeeEcVHYqQrf0yIU/0x0:900x1600/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/27/6b0967841f3f6533341010.jpg"],
+  "source": "Le Monde / France Info",
+  "summary": "Une question frequente : faut-il installer des mangeoires en periode froide ? Les specialistes repondent.",
+  "content": [
+    "Chaque semaine, l'équipe du podcast Chaleur humaine repond aux questions des auditeurs sur la transition climatique et la nature.",
+    "La question des mangeoires divise : elles aident les oiseaux en hiver mais peuvent aussi favoriser la propagation de maladies.",
+    "Les specialistes recommandent une nourriture adaptee et un entretien regulier des dispositifs."
+  ]
+},
+{
+  "id": "lait-pfas",
+  "title": "Des laits infantiles vendus en France contiennent des PFAS interdits",
+  "tags": [
+    "france"
+  ],
+  "region": "Paris",
+  "date": "2026-11-27",
+  "image": "https://www.franceinfo.fr/pictures/EdTRTux-Vfj6_D2hdSdDy-ZFRe8/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/26/6b085d30c7354360294256.jpg",
+  "images": ["https://www.franceinfo.fr/pictures/cHY_chtR4ug_dVo-xr5-vndClUA/0x0:680x382/1500x843/2026/08/28/6a919b42820e4536048985.jpg", "https://www.franceinfo.fr/pictures/hROvtYwJiNQOOxdy5dhHQ-YIQt4/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/27/6b098eb708834504037767.png"],
+  "source": "Le Monde / France Info",
+  "summary": "Une enquête revele la presence de polluants eternellement interdits dans certains laits pour nourrissons.",
+  "content": [
+    "Une enquête a detecte des PFAS interdits et potentiellement cancérogenes dans des laits infantiles commercialises en France.",
+    "Les auteurs de l'enquête demandent des contrôles renforces et une meilleure transparence des fabricants.",
+    "Les autorites sanitaires ont annonce vouloir examiner les resultats et renforcer la surveillance."
+  ]
+},
+{
+  "id": "cargo-landes",
+  "title": "Cargo Miro-G echoue dans les Landes : une enquête judiciaire ouverte",
+  "tags": [
+    "france"
+  ],
+  "region": "Nouvelle-Aquitaine",
+  "date": "2026-11-27",
+  "image": "https://www.franceinfo.fr/pictures/IVVyVW3IUngcg75833fhTOyfXIo/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/25/6b0747e03d1a4733964716.jpg",
+  "images": ["https://www.franceinfo.fr/pictures/XdVPv8AjnSdwB4utnRQsT4h_5Wk/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/27/6b0987bdeb9c1865532786.jpg", "https://www.franceinfo.fr/pictures/SZyGFcZZ7o6N84KSI9q3boSB1Lo/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/27/6b0986be57471397983617.jpg"],
+  "source": "Le Monde / France Info",
+  "summary": "Le navire s'est echoue sur la cote ; la prefecture maritime evoque une erreur de navigation.",
+  "content": [
+    "Le cargo Miro-G s'est echoue sur les cotes landaises. Une enquête judiciaire a ete ouverte pour determiner les causes de l'incident.",
+    "La prefecture maritime evoque pour l'instant une erreur de navigation. L'equipage est sain et sauf.",
+    "Une operation de renflouement est etudiee pour limiter l'impact environnemental."
+  ]
+},
+{
+  "id": "gregory-guillotin",
+  "title": "Le proces du youtubeur Gregroy Guillotin renvoye en avril",
+  "tags": [
+    "france"
+  ],
+  "region": "Ile-de-France",
+  "date": "2026-11-27",
+  "image": "https://www.franceinfo.fr/pictures/7FKo5EnE3XivTmqCAFhUflE4axw/177x0:1262x610/1500x843/2018/03/18/phpuKEsnx_1.jpg",
+  "images": ["https://www.franceinfo.fr/pictures/73_i4pRIKL40Z6pI14OIy0G-Nn0/0x292:5616x3451/1500x843/2026/07/08/6a4e52a5b634b233317025.jpg", "https://www.franceinfo.fr/pictures/xviEQ64JDD5_eha1SzmdbC_e0g8/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/27/6b094d060acf2491737053.png"],
+  "source": "Le Monde / France Info",
+  "summary": "Le tribunal correctionnel d'Evry a reporte l'audience pour cause d'empêchement de la magistrate.",
+  "content": [
+    "Le proces pour violences conjugales du youtubeur et humoriste Gregroy Guillotin a ete renvoye au 30 avril.",
+    "La présidente d'audience a explique que la magistrate qui devait sieger avait ete soudainement empechee.",
+    "Le youtubeur conteste les faits qui lui sont reproches."
+  ]
+},
+{
+  "id": "depardieu-arnould-suite",
+  "title": "Charlotte Arnould salue une 'vraie victoire' apres le renvoi de Depardieu en procès",
+  "tags": [
+    "france"
+  ],
+  "region": "Paris",
+  "date": "2026-11-27",
+  "image": "https://www.franceinfo.fr/pictures/IBaNT7ZVM1C5tTDVzLgEv5nnWaE/0x0:2000x1125/1500x843/2026/11/26/6b0888998a79f603032679.jpg",
+  "images": ["https://www.franceinfo.fr/pictures/_1p4QswLiVlf8qKuSJj6Q1dHLZ4/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/26/6b0868c6ecfb0272182083.jpg", "https://www.franceinfo.fr/pictures/_DhcpXk_vR6cQlIQbNl_ABwer0M/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/26/6b082f7827efd059153519.png"],
+  "source": "Le Monde / France Info",
+  "summary": "La comédienne a réagi au maintien des poursuites pour une partie des viols denonces.",
+  "content": [
+    "La cour d'appel de Paris a confirme le renvoi de Gerard Depardieu en procès pour une partie des viols denonces par Charlotte Arnould.",
+    "La comedienne a exprime sa satisfaction face a cette decision qu'elle qualifie de vraie victoire.",
+    "Le procès devrait se tenir dans les prochains mois."
+  ]
+},
+{
+  "id": "dieu-donne-interdit",
+  "title": "Dieudonne interdit de spectacle dans trois departements",
+  "tags": [
+    "france"
+  ],
+  "region": "Occitanie",
+  "date": "2026-11-27",
+  "image": "https://www.franceinfo.fr/pictures/Po83n7q2-zYIcOme9NMc3pOM4IE/1x0:1546x869/1500x843/2026/11/26/6b0848f71c8ed681446351.png",
+  "images": ["https://www.franceinfo.fr/pictures/IfjBW8Sl2DisqT0PD228pyDDqDY/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/26/6b082d52d2957259440058.jpg", "https://www.franceinfo.fr/pictures/Uv_wGgg7FKTr6eF2RBWgi3wFvtI/0x0:900x1600/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/25/6b0703dc530e4765483544.jpg"],
+  "source": "Le Monde / France Info",
+  "summary": "Des préfectures ont pris des arretes d'interdiction visant les spectacles de l'humoriste.",
+  "content": [
+    "Dieudonne voit ses spectacles interdits en Haute-Garonne, dans l'Ariege et dans le Gers par decision des préfectures.",
+    "Un meeting de Francis Lalanne auquel l'humoriste devait participer a egalement ete interdit dans le Tarn-et-Garonne.",
+    "L'humoriste a deja ete condamne a de nombreuses reprises pour des propos controvertes."
+  ]
+},
+{
+  "id": "jose-beaurain",
+  "title": "Un député RN de l'Aisne visé par une enquête pour detournement de fonds",
+  "tags": [
+    "france"
+  ],
+  "region": "Hauts-de-France",
+  "date": "2026-11-27",
+  "image": "https://www.franceinfo.fr/pictures/6Pgmdw8sK-tPHYRtcuGdkfR2Xg0/0x0:900x1600/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/18/6afd972531e56849812933.jpg",
+  "images": ["https://www.franceinfo.fr/pictures/R8UMC1UFSJpG0XqYmKdxZMmbaho/0x0:900x1600/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/25/6b06d45bba094609777136.jpg", "https://www.franceinfo.fr/pictures/0OGGc4Ut9lvHKM77LHjY-JIiun0/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/25/6b06bff6aa898321978053.jpg"],
+  "source": "Le Monde / France Info",
+  "summary": "Le parlementaire est contesté localement apres des revelations de presse.",
+  "content": [
+    "Le deputé RN de l'Aisne fait l'objet d'une enquête pour detournement de fonds publics apres des revelations de presse.",
+    "Malgre des alertes internes, il a ete reinvesti par son parti pour les prochaines elections.",
+    "Une mobilisation est prevue dans la commune de Chauny pour contester sa candidature."
+  ]
+},
+{
+  "id": "prefet-17-octobre",
+  "title": "Le préfet de police décrit une situation quasi insurrectionnelle le 17 octobre",
+  "tags": [
+    "france"
+  ],
+  "region": "Paris",
+  "date": "2026-11-27",
+  "image": "https://www.franceinfo.fr/pictures/m93Hmq-HKA_1fmQ8gkkAtc2XiTM/0x360:4000x2610/1500x843/2026/11/27/6b09ad8ed85de836926045.jpg",
+  "images": ["https://www.franceinfo.fr/pictures/pvmRl8pp3UM0V3cukovrUT7GCTE/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/25/6b069c6664a18354235133.jpg", "https://www.franceinfo.fr/pictures/IY3uGMrxtY8WHP9fGAVBdtIlbyA/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/24/6b05a5ae58688617793942.jpg"],
+  "source": "Le Monde / France Info",
+  "summary": "Auditionne par la commission d'enquête, il affirme que la realite a depasse l'entendement.",
+  "content": [
+    "Devant la commission d'enquête sur le 17 octobre, le prefet de police a decrit une situation quasi insurrectionnelle dans les rues de Paris.",
+    "Il a rejete toute erreur d'anticipation de ses services tout en reconnaissant que la realite avait depasse l'entendement.",
+    "Cette audition relance le debat sur la gestion des manifestations."
+  ]
+},
+{
+  "id": "otis-atelier",
+  "title": "Proces de l'accident mortel d'un apprenti : la banalite de l'absence de prevention",
+  "tags": [
+    "france"
+  ],
+  "region": "Centre-Val de Loire",
+  "date": "2026-11-27",
+  "image": "https://www.franceinfo.fr/pictures/cIKP0STFaQ_Qv2RbLyXAmrkZh0A/0x43:1116x670/1500x843/2026/11/03/6ae9f8da5066d676874328.jpg",
+  "images": ["https://www.franceinfo.fr/pictures/2wVpgT0TISWszIjOklMyU1Q6-fs/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/24/6b059f6325f95812773676.png", "https://www.franceinfo.fr/pictures/71z9v89C7-LVXIeH1XiBWgemtFk/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/24/6b058299a1cda075807013.png"],
+  "source": "Le Monde / France Info",
+  "summary": "Un monte-charge mal entretenu et l'absence de prevention sont au coeur du proces.",
+  "content": [
+    "Sept ans apres le deces d'un apprenti barman a Tours, le gerant de l'etablissement et la societe Otis etaient poursuivis.",
+    "Le proces a mis en evidence le disfonctionnement de longue date d'un monte-charge mal entretenu.",
+    "Les avocats des parties civiles denoncent une absence totale de prevention des risques."
+  ]
+},
+{
+  "id": "renovation-energetique",
+  "title": "Renovation energetique : les elus inquiets des coupes budgetaires",
+  "tags": [
+    "france"
+  ],
+  "region": "Paris",
+  "date": "2026-11-27",
+  "image": "https://www.franceinfo.fr/pictures/TA4LVbWeQ1fnlBKOs6iFjVEX0WA/0x512:6000x3887/1500x843/2026/11/27/6b0939de6258d940405050.jpg",
+  "images": ["https://www.franceinfo.fr/pictures/o7rph0oHdlq2sxrMBvdaay7CiUs/0x0:900x1600/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/23/6b0435af049e3969924335.jpg", "https://www.franceinfo.fr/pictures/6IGk6PnKTEXu1CK5WOKT1eRRT_o/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/22/6b02ba15ca64b574645154.jpg"],
+  "source": "Le Monde / France Info",
+  "summary": "Une table ronde a oppose le gouvernement et les maires sur les financements de la transition.",
+  "content": [
+    "Le secretaire general a la planification ecologique a ete interpellé par des elus locaux lors du congres des maires.",
+    "Ces derniers s'inquietent de la baisse des financements consacres a la renovation energetique.",
+    "Le gouvernement assure maintenir son soutien aux projets des collectivites."
+  ]
+},
+{
+  "id": "megafeux-cancers",
+  "title": "Fumees toxiques : les cancers des pompiers ne s'eteignent pas l'hiver",
+  "tags": [
+    "france"
+  ],
+  "region": "Paris",
+  "date": "2026-11-27",
+  "image": "https://www.franceinfo.fr/pictures/5qPLoqphmtQHDyBP_v494zYBI1g/0x561:5391x3594/1500x843/2026/10/17/6ad319c34c823993532538.jpg",
+  "images": ["https://www.franceinfo.fr/pictures/WTEMf9acwasD8BP4grKipPoYLDw/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/21/6b01759f0274d988819205.png", "https://www.franceinfo.fr/pictures/vjX3hWa6wZBVzpiBy8tAhlsZJ08/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/21/6b01697299033851356226.png"],
+  "source": "Le Monde / France Info",
+  "summary": "Une tribune denonce l'apathie des autorites face aux substances cancérogenes des incendies.",
+  "content": [
+    "Une tribune de sapeurs-pompiers et de chercheurs attire l'attention sur les substances cancérogenes presentes dans les fumees.",
+    "Les incendies de l'ete sont eteints mais les risques sanitaires persistent pour les intervenants.",
+    "Les auteurs demandent des mesures de protection et une reconnaissance professionnelle."
+  ]
+},
+{
+  "id": "grenades-assourdissantes",
+  "title": "La suspension des grenades assourdissantes prolongee",
+  "tags": [
+    "france"
+  ],
+  "region": "Paris",
+  "date": "2026-11-27",
+  "image": "https://www.franceinfo.fr/pictures/196wQy5oH3X9UyvmWchfirAvMVI/0x227:5000x3040/1500x843/2026/11/25/6b07163042147037835906.jpg",
+  "images": ["https://www.franceinfo.fr/pictures/FR5cITac6VavYWfUMZndbqxEW24/0x0:1920x1080/1500x843/2026/11/13/6af74274b7ad6350923370.jpg", "https://www.franceinfo.fr/pictures/ru0tH_uX6Rqwc7WgsoAdagsGoJ4/0x478:9186x5645/1500x843/2026/11/06/6aee40116c20a280238590.jpg"],
+  "source": "Le Monde / France Info",
+  "summary": "Le dispositif est etendu a l'ensemble des manifestations sur le territoire.",
+  "content": [
+    "L'usage des grenades assourdissantes reste suspendu et la mesure est desormais etendue a toutes les manifestations.",
+    "Cette decision intervient apres plusieurs polémiques sur l'usage de la force lors de rassemblements.",
+    "Les syndicats de police ont exprime leur desaccord avec cette prolongation."
+  ]
+},
+{
+  "id": "sfr-distributeurs",
+  "title": "Les distributeurs independants de SFR attaquent l'operateur en justice",
+  "tags": [
+    "france"
+  ],
+  "region": "Paris",
+  "date": "2026-11-27",
+  "image": "https://www.franceinfo.fr/pictures/mlwsDT8WQjql5HVd_jK5FtqBf10/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/13/6af72a69db913353850842.jpg",
+  "images": ["https://www.franceinfo.fr/pictures/9QXeqBaiRDxdzDZDAWKQCPiRolI/0x0:3011x1694/1500x843/2026/11/04/6aeb56e2472bf118122098.jpg", "https://www.franceinfo.fr/pictures/KuD-h7DXE-Ta8YNDLaeM8tDf7d0/73x0:1839x993/1500x843/2026/11/27/6b094efddabeb527322083.png"],
+  "source": "Le Monde / France Info",
+  "summary": "Le rachat du groupe suscite des tensions avec les revendeurs.",
+  "content": [
+    "Les distributeurs independants de SFR ont assigné l'operateur en justice dans le cadre de son rachat.",
+    "Ils craignent une remise en cause de leurs contrats et de leur modele economique.",
+    "L'operateur affirme vouloir maintenir les partenariats existants."
+  ]
+},
+{
+  "id": "faux-medicaments",
+  "title": "Black Friday : des centaines d'annonces de faux medicaments anti-obesite",
+  "tags": [
+    "france"
+  ],
+  "region": "Paris",
+  "date": "2026-11-27",
+  "image": "https://www.franceinfo.fr/pictures/cXJrwJx_ewCdlFFVTK3qqjgAuys/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/23/6b046e1930249045218313.jpg",
+  "images": ["https://www.franceinfo.fr/pictures/Qiqb5tyAT30_C4ODBuHTFaZgtE0/0x166:3201x1967/1500x843/2026/11/27/6b0924fb3891a061359888.jpg", "https://www.franceinfo.fr/pictures/H58FpfNErgS-C4oQwXOLb_4eF3o/0x312:6000x3687/1500x843/2026/11/26/6b08b1e41bdc3005011576.jpg"],
+  "source": "Le Monde / France Info",
+  "summary": "La DGCCRF met en garde contre les ventes en ligne de produits contrefaits.",
+  "content": [
+    "A l'occasion du Black Friday, des centaines d'annonces proposant de faux medicaments anti-obesite fleurissent sur internet.",
+    "Les autorites appellent a la vigilance et invitent les consommateurs a privilégier les circuits officinaux.",
+    "Ces produits contrefaits presentent des risques sanitaires importants."
+  ]
+},
+{
+  "id": "chahinez-daoud",
+  "title": "La reclusion a perpetuite requise dans le procès du feminicide de Chahinez Daoud",
+  "tags": [
+    "france"
+  ],
+  "region": "Nouvelle-Aquitaine",
+  "date": "2026-11-27",
+  "image": "https://www.franceinfo.fr/pictures/ReRAqKjTYJ83Xmm6kmxDCCbjLg8/0x0:3543x1992/1500x843/2026/11/26/6b08344e13c9c811164793.jpg",
+  "images": ["https://www.franceinfo.fr/pictures/ubhhh1_tf9MBOkj6-ERnveNEimU/0x491:4724x3149/1500x843/2026/11/27/6b09850fd0881734312289.jpg", "https://www.franceinfo.fr/pictures/5_shRajQKuvI5ONvW5of3kGXQQI/0x428:8192x5036/1500x843/2026/11/27/6b099fca927d7336594208.jpg"],
+  "source": "Le Monde / France Info",
+  "summary": "Le parquet a requis la peine maximale avec une periode de surete de vingt-deux ans.",
+  "content": [
+    "La reclusion criminelle a perpetuite avec une periode de surete de vingt-deux ans a ete requise contre trois hommes.",
+    "Ils sont accusés d'avoir tue Chahinez Daoud, une Marseillaise de 19 ans, en 2020.",
+    "Le verdict est attendu dans les prochains jours."
+  ]
+},
+{
+  "id": "cftc-police",
+  "title": "Le president du syndicat de police CFTC convoque en mai devant un tribunal",
+  "tags": [
+    "france"
+  ],
+  "region": "Ile-de-France",
+  "date": "2026-11-27",
+  "image": "https://www.franceinfo.fr/pictures/edw6oP79YUcId51A8-CnxTsz0sg/0x0:1920x1080/1500x843/2026/11/27/6b094d6d6cf87743009219.jpg",
+  "images": ["https://www.franceinfo.fr/pictures/utFA1c8kx_wsHIF_NA08y-COYKc/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/26/6b088e1d55a24246919797.jpg"],
+  "source": "Le Monde / France Info",
+  "summary": "Il est poursuivi pour usage illegal de signes distinctifs de la police.",
+  "content": [
+    "Le president du syndicat de police CFTC a ete convoque en mai devant un tribunal correctionnel.",
+    "Il est poursuivi pour usage illegal de signes distinctifs de la police apres son interpellateure du 31 octobre.",
+    "La majorite des charges initialement retenues ont ete abandonnees."
+  ]
+},
+{
+  "id": "ecole-musulmane-oise",
+  "title": "Une plainte deposee apres la fermeture d'une ecole privee musulmane dans l'Oise",
+  "tags": [
+    "france"
+  ],
+  "region": "Hauts-de-France",
+  "date": "2026-11-27",
+  "image": "https://www.franceinfo.fr/pictures/2_D8oVosK5PxJMjojWtjPif3tFI/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/24/6b05cc696ff7b134645924.jpg",
+  "images": [],
+  "source": "Le Monde / France Info",
+  "summary": "Des parents denoncent des discriminations apres l'intervention de la préfecture.",
+  "content": [
+    "Une plainte a ete deposee contre X pour discriminations apres la fermeture d'une ecole privee musulmane par la préfecture.",
+    "Les parents des eleves contestent la decision et demandent des explications sur les motifs de la fermeture.",
+    "L'etablissement était soupconne d'irregularites administratives."
+  ]
+},
+{
+  "id": "prix-alimentaires",
+  "title": "Le gouvernement anticipe une hausse des prix alimentaires de 4 % en 2027",
+  "tags": [
+    "france"
+  ],
+  "region": "Paris",
+  "date": "2026-11-27",
+  "image": "https://www.franceinfo.fr/pictures/gz7-f8l2oGxEw-ykNliHEQdxbL8/0x0:3543x1992/1500x843/2026/11/27/6b097d903929a870683119.jpg",
+  "images": [],
+  "source": "Le Monde / France Info",
+  "summary": "Une hausse notable est attendue au debut de l'annee prochaine.",
+  "content": [
+    "Le gouvernement anticipe une hausse des prix alimentaires d'environ 4 % au debut de l'annee 2027.",
+    "Cette projection inquiete les associations de consommateurs qui demandent des mesures d'accompagnement.",
+    "L'inflation alimentaire reste l'une des principales préoccupations des menages."
+  ]
+},
+{
+  "id": "budget-ue-impasse",
+  "title": "Budget de l'UE : pourquoi les negociations sont dans l'impasse",
+  "tags": [
+    "international"
+  ],
+  "region": null,
+  "date": "2026-11-27",
+  "image": "https://www.franceinfo.fr/pictures/8G_2Yqz21lXE3dRI212GEK0J5NM/0x310:2856x1917/1500x843/2026/11/25/6b068f2bb23c9648535518.jpg",
+  "images": [],
+  "source": "Le Monde / France Info",
+  "summary": "Agriculture, Ukraine et presidentielle francaise compliquent les discussions.",
+  "content": [
+    "Les negociations sur le budget de l'Union europeenne sont bloquees par plusieurs dossiers sensibles.",
+    "L'agriculture, la guerre en Ukraine et la situation politique francaise compliquent les discussions entre Etats membres.",
+    "Un compromis devra etre trouve avant la fin de l'annee."
+  ]
+},
+{
+  "id": " crimee-biens",
+  "title": "Comment les Russes confisquent les biens des Ukrainiens en Crimee",
+  "tags": [
+    "international"
+  ],
+  "region": null,
+  "date": "2026-11-27",
+  "image": "https://www.franceinfo.fr/pictures/gdjmlaviZ2jWO5n7b9l0h5xNJyk/0x0:720x405/1500x843/2026/11/26/6b085b8a42bd6966880291.jpg",
+  "images": [],
+  "source": "Le Monde / France Info",
+  "summary": "Des temoignages racontent l'appropriation de proprietes apres l'occupation.",
+  "content": [
+    "Des temoignages recueillis aupres de refugees ukrainiens decrivent la confiscation de leurs biens en Crimee occupee.",
+    "Les proprietaires sont souvent dans l'impossibilite de faire valoir leurs droits devant les autorites locales.",
+    "Ces pratiques alimentent le debat sur les consequences economiques de l'occupation."
+  ]
+},
+{
+  "id": "russie-poutine-rapport",
+  "title": "Vladimir Poutine alerté par un rapport secret",
+  "tags": [
+    "international"
+  ],
+  "region": null,
+  "date": "2026-11-27",
+  "image": "https://www.franceinfo.fr/pictures/JjR6sqmM2Beh1H_Li1yPchmfq3Y/0x0:2900x1631/1500x843/2026/11/27/6b0910c6cd8b0423024993.jpg",
+  "images": [],
+  "source": "Le Monde / France Info",
+  "summary": "Un document interne suscite l'inquietude du Kremlin selon des informations de presse.",
+  "content": [
+    "Selon des informations de presse, un rapport secret aurait ete remis a Vladimir Poutine et provoquerait l'inquietude de son entourage.",
+    "Le contenu de ce document n'a pas ete rendu public pour l'instant.",
+    "Le Kremlin n'a pas commente ces revelations."
+  ]
+},
+{
+  "id": "bombardier-typhoon",
+  "title": "Russie : la provocation d'un bombardier vire a la confrontation avec deux Typhoon",
+  "tags": [
+    "international"
+  ],
+  "region": null,
+  "date": "2026-11-27",
+  "image": "https://www.franceinfo.fr/pictures/Vlo7_dET14BRhX0Pe1evcsPTfNE/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/12/6af60b7fedd01275874727.jpg",
+  "images": [],
+  "source": "Le Monde / France Info",
+  "summary": "Un incident aérien a opposé des appareils russes et britanniques.",
+  "content": [
+    "Un bombardier russe aurait provoque une confrontation avec deux avions Typhoon de la Royal Air Force.",
+    "Les deux parties ont donne des versions differentes de l'incident.",
+    "Cet episode s'ajoute aux tensions entre la Russie et les pays de l'OTAN."
+  ]
+},
+{
+  "id": "spacex-satellites",
+  "title": "Donald Trump autorise Elon Musk a lancer un million de satellites",
+  "tags": [
+    "international"
+  ],
+  "region": null,
+  "date": "2026-11-27",
+  "image": "https://www.franceinfo.fr/pictures/mZdPhaPZtGUq92nPuIloXTglPxg/0x0:3000x1687/1500x843/2026/11/27/6b096b5e64d23414047832.jpg",
+  "images": [],
+  "source": "Le Monde / France Info",
+  "summary": "Le projet vise a creer des data centers dans l'espace.",
+  "content": [
+    "Le president americain a autorise Elon Musk a developper un projet d'un million de satellites destines a des data centers orbitaux.",
+    "Cette initiative souleve des questions techniques, financieres et environnementales.",
+    "Lespecialistes rappellent les risques de congestion de l'espace proche de la Terre."
+  ]
+},
+{
+  "id": "sap-incident",
+  "title": "Le geant des logiciels SAP confronte a un incident de securite informatique",
+  "tags": [
+    "international"
+  ],
+  "region": null,
+  "date": "2026-11-27",
+  "image": "https://www.franceinfo.fr/pictures/LRNAuYABfewtPrpBk7nJqwFyRuU/0x392:6000x3767/1500x843/2026/11/26/6b08983462b9f113940698.jpg",
+  "images": [],
+  "source": "Le Monde / France Info",
+  "summary": "L'entreprise allemande a annonce un incident touchant certains de ses systemes.",
+  "content": [
+    "L'entreprise allemande SAP a annonce un incident de securite informatique affectant une partie de ses systemes.",
+    "Les clients ont ete invitees a renforcer la surveillance de leurs acces.",
+    "L'ampleur de l'incident n'est pas encore entierement connue."
+  ]
+},
+{
+  "id": "paris-panneaux",
+  "title": "La mairie de Paris retire 1 800 panneaux directionnels",
+  "tags": [
+    "france"
+  ],
+  "region": "Paris",
+  "date": "2026-11-27",
+  "image": "https://www.franceinfo.fr/pictures/YGs1MyyDvB6Sd4yYn5NVHBI7tqI/0x0:5472x3078/1500x843/2026/11/27/6b093dfe3e14c104974071.jpg",
+  "images": [],
+  "source": "Le Monde / France Info",
+  "summary": "Le dispositif vise a simplifier la signalisation dans la capitale.",
+  "content": [
+    "La mairie de Paris a annonce le retrait de 1 800 panneaux directionnels juges trop nombreux.",
+    "Cette operation vise a rendre l'espace public plus lisible pour les habitants et les visiteurs.",
+    "Des alternatives numeriques sont proposees pour s'orienter en ville."
+  ]
+},
+{
+  "id": "gabriel-disque",
+  "title": "Peter Gabriel acheve un diptyque entame en 2023 avec l'album O/I",
+  "tags": [
+    "international"
+  ],
+  "region": null,
+  "date": "2026-11-27",
+  "image": "https://www.franceinfo.fr/pictures/eOy6q8gXduVLZ9UZVFOZJ45ybjk/0x0:2825x1589/1500x843/2026/11/27/6b098a42b8851497046579.jpg",
+  "images": [],
+  "source": "Le Monde / France Info",
+  "summary": "Le musicien britannique met un point final a un projet ambitieux.",
+  "content": [
+    "Peter Gabriel a publie l'album O/I qui conclut un diptyque commence en 2023.",
+    "Le musicien explore des textures sonores varies et des themes personnels.",
+    "Cette sortie est saluee par la critique internationale."
+  ]
+},
+{
+  "id": "cuisine-unesco",
+  "title": "La cuisine chinoise et l'oud arabe entrent au patrimoine immatériel de l'UNESCO",
+  "tags": [
+    "international"
+  ],
+  "region": null,
+  "date": "2026-11-27",
+  "image": "https://www.franceinfo.fr/pictures/XTJPtYq7TL5ZrPGrwDgpKxDbmuk/0x103:3872x2281/1500x843/2026/11/27/6b098bd5a37e2956148947.jpg",
+  "images": [],
+  "source": "Le Monde / France Info",
+  "summary": "De nouvelles traditions culinaires et musicales sont reconnues.",
+  "content": [
+    "La cuisine chinoise et l'oud arabe vont etre inscrits sur la liste du patrimoine culturel immatériel de l'UNESCO.",
+    "Cette reconnaissance met en lumiere la diversite des traditions culturelles.",
+    "Les pays concernes esperent une meilleure transmission de ces savoir-faire."
+  ]
+},
+{
+  "id": "airbus-easyjet",
+  "title": "Un Airbus d'Easyjet fait demi-tour apres une explosion au decollage",
+  "tags": [
+    "international"
+  ],
+  "region": null,
+  "date": "2026-11-27",
+  "image": "https://www.franceinfo.fr/pictures/FFjvMLX0EitVHpL7T01Nmz1Kej4/0x300:5760x3540/1500x843/2026/11/27/6b095562d6f6f090605485.jpg",
+  "images": [],
+  "source": "Le Monde / France Info",
+  "summary": "L'appareil a finalement atterri sans incident a Edimbourg.",
+  "content": [
+    "Un Airbus A321neo d'Easyjet a du faire demi-tour peu apres son decollage a cause d'une panne moteur.",
+    "L'appareil s'est finalement pose sans incident a l'aeroport d'Edimbourg.",
+    "Les passagers ont ete pris en charge apres l'atterrissage."
+  ]
+},
+{
+  "id": "crocodile-drome",
+  "title": "Dans la Drome, les pompiers secourent un crocodile de 400 kilos",
+  "tags": [
+    "france"
+  ],
+  "region": "Auvergne-Rhone-Alpes",
+  "date": "2026-11-27",
+  "image": "https://www.franceinfo.fr/pictures/PhsyOr9fOwegDrLCdKARRxdVQlQ/0x0:1200x675/1500x843/2026/11/26/6b07c93d7bd00992062432.jpeg",
+  "images": [],
+  "source": "Le Monde / France Info",
+  "summary": "L'animal avait un os coince dans la gorge.",
+  "content": [
+    "Les pompiers de la Drome sont intervenus pour secourir un crocodile de 400 kilos qui avait un os coince dans la gorge.",
+    "L'intervention a mobilise plusieurs equipes specialisees.",
+    "L'animal a ete confie a un centre de soins apres l'operation."
+  ]
+},
+{
+  "id": "bassins-picardie",
+  "title": "La secheresse persiste en Picardie, plusieurs bassins en alerte",
+  "tags": [
+    "france"
+  ],
+  "region": "Hauts-de-France",
+  "date": "2026-11-27",
+  "image": "https://www.franceinfo.fr/pictures/-El5UDKYgCaelFH0jO8vcS1uO8E/0x0:5472x3078/1500x843/2026/11/25/6b067758c0300062950913.jpg",
+  "images": [],
+  "source": "Le Monde / France Info",
+  "summary": "Les reserves d'eau restent basses malgre les dernieres pluies.",
+  "content": [
+    "Plusieurs bassins de Picardie sont en etat de vigilance ou d'alerte alors que la secheresse persiste.",
+    "Les dernieres pluies n'ont pas suffi a reconstituer les reserves d'eau.",
+    "Des restrictions d'usage pourraient etre prononcees dans certains secteurs."
+  ]
+},
+{
+  "id": "boite-lac-brenets",
+  "title": "Une boite immergee depuis 1906 livre ses premiers secrets",
+  "tags": [
+    "international"
+  ],
+  "region": null,
+  "date": "2026-11-27",
+  "image": "https://www.franceinfo.fr/pictures/Ehw6lYHYermGfhGhXfligFpTaKU/0x0:3908x2198/1500x843/2026/11/25/6b068a4bd1d3e335685813.jpg",
+  "images": [],
+  "source": "Le Monde / France Info",
+  "summary": "L'ouverture de la caissette des Brenets a eu lieu en Suisse.",
+  "content": [
+    "La caissette des Brenets, decouverte au fond d'un lac suisse, a ete ouverte le 26 novembre 2026.",
+    "Ce mystere vieux de plus d'un siecle a attire de nombreux curieux.",
+    "Les premiers elements decouverts font l'objet d'une analyse."
+  ]
+},
+{
+  "id": "green-friday",
+  "title": "Le Green Friday promeut une consommation plus raisonnable",
+  "tags": [
+    "france"
+  ],
+  "region": "Normandie",
+  "date": "2026-11-27",
+  "image": "https://www.franceinfo.fr/pictures/ipwvXNqquOlvaYll84pL74geQK0/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/25/6b06eb9feef30033171618.png",
+  "images": [],
+  "source": "Le Monde / France Info",
+  "summary": "Des magasins proposent une alternative au Black Friday.",
+  "content": [
+    "Un reseau de magasins lance le Green Friday pour promouvoir une consommation plus responsable.",
+    "Cette initiative propose des repairs, du reemploi et des produits durables.",
+    "Elle s'inscrit en opposition aux promotions massives du Black Friday."
+  ]
+},
+{
+  "id": "universite-toulouse",
+  "title": "A Toulouse, les degats de l'occupation de l'universite estimes a 500 000 euros",
+  "tags": [
+    "france"
+  ],
+  "region": "Occitanie",
+  "date": "2026-11-27",
+  "image": "https://www.franceinfo.fr/pictures/OLOrUVqAC3fKLP3nvl14HFp9Ej0/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/03/6aea14af0dd84213448250.png",
+  "images": [],
+  "source": "Le Monde / France Info",
+  "summary": "Le personnel evaluait les consequences des mobilisations.",
+  "content": [
+    "A l'universite Jean-Jaurès de Toulouse, les degats laisses par l'occupation sont estimes a plus de 500 000 euros.",
+    "Les equipes evaluaient les destructions et les reparations a engager.",
+    "La reprise des cours est prevue apres les travaux necessaires."
+  ]
+},
+{
+  "id": "accompagnement-sdf",
+  "title": "Un centre restructure pour accueillir les familles a la rue",
+  "tags": [
+    "france"
+  ],
+  "region": "Paris",
+  "date": "2026-11-27",
+  "image": "https://www.franceinfo.fr/pictures/2N-JIkz9o0EkE0hKyoEf6MwLf3g/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/17/6afc43a7ade79527723067.jpg",
+  "images": [],
+  "source": "Le Monde / France Info",
+  "summary": "Un nouveau dispositif propose un accompagnement global.",
+  "content": [
+    "Un centre entierement repense pour accueillir les familles sans logement a ouvert ses portes.",
+    "Le dispositif propose un accompagnement social et administratif global.",
+    "Il vise a faciliter le retour a un logement stable."
+  ]
+},
+{
+  "id": "salaires-agro",
+  "title": "Les negociations salariales dans l'agroalimentaire s'ouvrent",
+  "tags": [
+    "france"
+  ],
+  "region": "Paris",
+  "date": "2026-11-27",
+  "image": "https://www.franceinfo.fr/pictures/Uk3CzB4GabhTZUmmJD7fL_DHM5k/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/24/6b05cf0f8e992459564033.jpg",
+  "images": [],
+  "source": "Le Monde / France Info",
+  "summary": "La ministre de l'agriculture met en garde contre une guerre des prix.",
+  "content": [
+    "Les negociations annuelles entre la grande distribution et l'industrie agroalimentaire ont debute.",
+    "La ministre de l'agriculture a averti que les prix ne devaient pas devenir une guerre contre les producteurs.",
+    "Les discussions porteront sur la valeur ajoutee et les marges."
+  ]
+},
+{
+  "id": "cese-finances",
+  "title": "Une citoyenne du Ceser critique la complexite des finances publiques",
+  "tags": [
+    "france"
+  ],
+  "region": "Paris",
+  "date": "2026-11-27",
+  "image": "https://www.franceinfo.fr/pictures/DunyY2SgtIObFrRSc9E7ZqGDONQ/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/24/6b057931c2701189737370.png",
+  "images": [],
+  "source": "Le Monde / France Info",
+  "summary": "Elle estime que le sujet est trop complique pour les citoyens.",
+  "content": [
+    "La presidented'organisation estime qu'il est problematique de considerer les finances publiques comme un sujet trop complexe pour les citoyens.",
+    "Une convention citoyenne a ete organisee pour permettre une meilleure comprehension.",
+    "Les participants demandent plus de transparence dans les decisions budgetaires."
+  ]
+},
+{
+  "id": "elisabeth-lysee",
+  "title": "Jean-Luc Melenchon a-t-il gagne une chance d'acceder a l'Elysee ?",
+  "tags": [
+    "france"
+  ],
+  "region": "Paris",
+  "date": "2026-11-27",
+  "image": "https://www.franceinfo.fr/pictures/r4K1wm94jjnCrTT1APliyaKYnOc/0x0:5456x3069/1500x843/2026/11/19/6afe9849007b1438178316.jpg",
+  "images": [],
+  "source": "Le Monde / France Info",
+  "summary": "Une journaliste analyse les perspectives du candidat de gauche.",
+  "content": [
+    "Une journaliste analytique s'interroge sur les chances reelles de Jean-Luc Melenchon d'acceder a la presidentielle.",
+    "Les sondages et la dynamique de campagne sont passes en revue.",
+    "Le candidat reste une figure majeure de la gauche francophone."
+  ]
+},
+{
+  "id": "droit-etat",
+  "title": "L'Etat de droit au coeur des debats de la presidentielle",
+  "tags": [
+    "france"
+  ],
+  "region": "Paris",
+  "date": "2026-11-27",
+  "image": "https://www.franceinfo.fr/pictures/IDbFo4QRhBmOlvkSLzaUyGgOvII/0x0:6000x3375/1500x843/2026/11/26/6b08aad45a00e751011487.jpg",
+  "images": [],
+  "source": "Le Monde / France Info",
+  "summary": "Plusieurs candidats proposes des mesures qui inquietent les juristes.",
+  "content": [
+    "Le respect de l'Etat de droit est devenu unthème central de la campagne presidentielle.",
+    "Plusieurs propositions de candidats suscitent l'inquietude des juristes et des avocats.",
+    "Les juristes rappellent les principes fondamentaux qui doivent etre preserves."
+  ]
+},
+{
+  "id": "depardieu-victoire",
+  "title": "Une 'vraie victoire' pour Charlotte Arnould",
+  "tags": [
+    "france"
+  ],
+  "region": "Paris",
+  "date": "2026-11-27",
+  "image": "https://www.franceinfo.fr/pictures/Txn_J_K3EkmGppugBkVdFmHXi24/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/11/20/6b00574f7638c712150897.jpg",
+  "images": [],
+  "source": "Le Monde / France Info",
+  "summary": "La comedienne a reagi au renvoi en procès de son ancien partenaire.",
+  "content": [
+    "La comedienne Charlotte Arnould a qualifie de vraie victoire la decision de renvoyer Gerard Depardieu en procès.",
+    "Elle était presente lors de l'audience d'appel a Paris.",
+    "Cette affaire reste l'une des plus suivies du monde du cinema francais."
+  ]
+},
+{
+  "id": "travail-ete",
+  "title": "Les astuces pour se rechauffer sans faire flamber sa facture",
+  "tags": [
+    "france"
+  ],
+  "region": "Paris",
+  "date": "2026-11-27",
+  "image": "https://www.franceinfo.fr/pictures/i-rGpOvHE4S-Kop9SGfWG2e_lJo/0x0:1080x1920/fit-in/1500x843/filters:upscale():fill(blur)/2026/10/29/6ae367ced5f27155577740.png",
+  "images": [],
+  "source": "Le Monde / France Info",
+  "summary": "Radiateurs pilotables et rideaux isolants sont recommandes.",
+  "content": [
+    "Pour limiter les depenses d'energie, les specialistes recommandent les radiateurs pilotables et les rideaux isolants.",
+    "Quelques gestes simples permettent de reduire la consommation sans sacrifier le confort.",
+    "Les aides publiques peuvent aussi etre mobilisees pour les travaux."
+  ]
+},
+{
+  "id": "capteurs-camargue",
+  "title": "La Camargue en peril face a la montee des eaux",
+  "tags": [
+    "france"
+  ],
+  "region": "Provence-Alpes-Cote d'Azur",
+  "date": "2026-11-27",
+  "image": "https://www.franceinfo.fr/pictures/PG-MYkQrjppQm9IFGF9RkysW1bI/0x433:4815x3144/1500x843/2021/07/19/phpQXQM3N.jpg",
+  "images": [],
+  "source": "Le Monde / France Info",
+  "summary": "Un magazine documentaire consacre un reportage au delta du Rhone.",
+  "content": [
+    "Un reportage televise met en lumiere la vulnerabilite de la Camargue face aux changements climatiques.",
+    "La montee des eaux et l'erosion menacent les equilibres naturels de la region.",
+    "Les habitants et les ecologistes appellent a des mesures d'adaptation."
+  ]
+}
+];
+
+const FEATURED = ["récession-france","bardella-écrits","migrants-canaries","ukraine-guerre"];
+
+function formatDate(d){
+  const [y,m,day] = d.split("-");
+  return `${day}/${m}/${y}`;
+}
+
+let currentTab = "international";
+let currentRegion = "Toutes";
+
+function regionList(){
+  const set = new Set();
+  ARTICLES.filter(a=>a.tags.includes("france") && a.region).forEach(a=>set.add(a.region));
+  return ["Toutes", ...Array.from(set).sort()];
+}
+
+function renderImportant(){
+  const grid = document.getElementById("importantGrid");
+  grid.innerHTML = "";
+  FEATURED.forEach(id=>{
+    const a = ARTICLES.find(x=>x.id===id);
+    if(!a) return;
+    const card = document.createElement("div");
+    card.className = "feat-card";
+    card.onclick = ()=>openArticle(a.id);
+    const tag = a.tags.includes("international") ? "International" : "France";
+    card.innerHTML = `
+      <div class="img"><img src="${a.image}" alt="" loading="lazy"></div>
+      <div class="body">
+        <span class="tag">${tag}</span>
+        <h3>${a.title}</h3>
+        <p style="font-size:13px;color:var(--muted);margin:0">${a.summary}</p>
+        <div class="meta">${formatDate(a.date)}${a.region?" · "+a.region:""} · ${a.source}</div>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+
+function filteredArticles(){
+  let list = ARTICLES;
+  if(currentTab !== "tout"){
+    list = list.filter(a=>a.tags.includes(currentTab));
+  }
+  if(currentTab === "france"){
+    if(currentRegion && currentRegion !== "Toutes"){
+      list = list.filter(a=>a.region === currentRegion);
+    }
+  }
+  // sort by date desc
+  list = [...list].sort((a,b)=>b.date.localeCompare(a.date));
+  return list;
+}
+
+function renderRegionBar(){
+  const bar = document.getElementById("regionBar");
+  if(currentTab !== "france"){ bar.classList.add("hidden"); return; }
+  bar.classList.remove("hidden");
+  bar.innerHTML = "";
+  regionList().forEach(r=>{
+    const chip = document.createElement("button");
+    chip.className = "region-chip" + (r===currentRegion?" active":"");
+    chip.textContent = r;
+    chip.onclick = ()=>{ currentRegion = r; renderRegionBar(); renderArticles(); };
+    bar.appendChild(chip);
+  });
+}
+
+function renderArticles(){
+  const grid = document.getElementById("articlesGrid");
+  grid.innerHTML = "";
+  const list = filteredArticles();
+  if(list.length === 0){
+    grid.innerHTML = '<div class="empty">Aucun article dans cette catégorie.</div>';
+    return;
+  }
+  list.forEach(a=>{
+    const card = document.createElement("div");
+    card.className = "article-card";
+    card.onclick = ()=>openArticle(a.id);
+    const badge = a.tags.includes("international") ? "International" : (a.tags.includes("sport")?"Sport":(a.tags.includes("politique")?"Politique":"France"));
+    card.innerHTML = `
+      <div class="img">
+        <img src="${a.image}" alt="" loading="lazy">
+        <span class="badge">${badge}</span>
+      </div>
+      <div class="body">
+        <h3>${a.title}</h3>
+        <p>${a.summary}</p>
+        <div class="meta">
+          <span>${formatDate(a.date)} · ${a.source}</span>
+          ${a.region?`<span class="region">${a.region}</span>`:""}
+        </div>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+
+function openArticle(id){
+  const a = ARTICLES.find(x=>x.id===id);
+  if(!a) return;
+  const root = document.getElementById("modalRoot");
+  root.innerHTML = "";
+  const backdrop = document.createElement("div");
+  backdrop.className = "modal-backdrop";
+  backdrop.onclick = (e)=>{ if(e.target===backdrop) closeArticle(); };
+  const modal = document.createElement("div");
+  modal.className = "modal";
+  const gallery = (a.images||[]).filter(src=>src!==a.image).map(src=>`<img src="${src}" alt="" loading="lazy">`).join("");
+  modal.innerHTML = `
+    <div class="modal-head">
+      <h2>${a.title}</h2>
+      <button class="close-btn" aria-label="Fermer" onclick="closeArticle()">×</button>
+    </div>
+    <div class="modal-body">
+      <img class="lead-img" src="${a.image}" alt="">
+      <div class="meta">
+        <span><strong>${a.tags.includes("international")?"International":"France"}</strong></span>
+        <span>${formatDate(a.date)}</span>
+        ${a.region?`<span>${a.region}</span>`:""}
+        <span>${a.source}</span>
+      </div>
+      ${a.content.map(p=>`<p>${p}</p>`).join("")}
+      ${gallery?`<div class="gallery">${gallery}</div>`:""}
+      <a class="source-link" href="#" onclick="return false">Source : ${a.source}</a>
+    </div>`;
+  backdrop.appendChild(modal);
+  root.appendChild(backdrop);
+  document.body.style.overflow = "hidden";
+}
+
+function closeArticle(){
+  document.getElementById("modalRoot").innerHTML = "";
+  document.body.style.overflow = "";
+}
+
+// tabs
+document.getElementById("tabs").addEventListener("click", (e)=>{
+  const btn = e.target.closest(".tab");
+  if(!btn) return;
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+  btn.classList.add("active");
+  currentTab = btn.dataset.tab;
+  currentRegion = "Toutes";
+  renderRegionBar();
+  renderArticles();
+});
+
+// theme
+const themeBtn = document.getElementById("themeToggle");
+const iconMoon = document.getElementById("iconMoon");
+const iconSun = document.getElementById("iconSun");
+function applyTheme(theme){
+  document.documentElement.setAttribute("data-theme", theme);
+  if(theme === "dark"){ iconMoon.style.display="none"; iconSun.style.display="block"; }
+  else { iconMoon.style.display="block"; iconSun.style.display="none"; }
+  localStorage.setItem("ini-theme", theme);
+}
+const saved = localStorage.getItem("ini-theme");
+applyTheme(saved || "light");
+themeBtn.addEventListener("click", ()=>{
+  const cur = document.documentElement.getAttribute("data-theme");
+  applyTheme(cur === "dark" ? "light" : "dark");
+});
+
+renderImportant();
+renderRegionBar();
+renderArticles();
+</script>
+</body>
+</html>
